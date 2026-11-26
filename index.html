@@ -1,0 +1,990 @@
+<meta charset="utf-8">
+<title>Doce Pele</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:ital,wght@0,300..700;1,400&display=swap">
+<style>
+/* Layout: faixas de cor alternadas em rosa po e creme; no meio, uma secao
+   longa onde o modelo 3D fica fixo e a camera percorre a loja com o scroll. */
+:root{
+  --rosa:#F4D9D5; --rosa-claro:#FBEEEB; --creme:#FDFAF6; --papel:#FFFFFF;
+  --tinta:#27443A; --tinta-suave:#5E7A6E;
+  --salvia:#B9D4B8; --amarelo:#EEE0A6; --lilas:#CBC0E9; --dourado:#B8984F;
+  --rosa-forte:#E3A2A8; --linha:rgba(39,68,58,.14); --sombra:rgba(39,68,58,.09);
+  --disp:"Fredoka",system-ui,sans-serif; --corpo:"Nunito Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rosa:#38282A; --rosa-claro:#2B1F21; --creme:#1D1618; --papel:#251D1F;
+  --tinta:#F3E7E2; --tinta-suave:#B49F99;
+  --salvia:#7FA87E; --amarelo:#CBBB76; --lilas:#A396CC; --dourado:#D4B468;
+  --rosa-forte:#E3A2A8; --linha:rgba(243,231,226,.16); --sombra:rgba(0,0,0,.4); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rosa:#38282A; --rosa-claro:#2B1F21; --creme:#1D1618; --papel:#251D1F;
+  --tinta:#F3E7E2; --tinta-suave:#B49F99;
+  --salvia:#7FA87E; --amarelo:#CBBB76; --lilas:#A396CC; --dourado:#D4B468;
+  --rosa-forte:#E3A2A8; --linha:rgba(243,231,226,.16); --sombra:rgba(0,0,0,.4); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--creme);color:var(--tinta);font-family:var(--corpo);font-size:17px;line-height:1.62;margin:0}
+.trilho{max-width:1180px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--disp);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--dourado);font-weight:500}
+img{display:block;max-width:100%}
+
+/* ---------- capa ---------- */
+.capa{position:relative;background:var(--rosa);overflow:hidden;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
+.capa::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(244,217,213,.97) 0%,rgba(244,217,213,.82) 36%,rgba(244,217,213,.12) 68%,transparent 100%)}
+.capa .trilho{position:relative;z-index:2;
+  padding-top:calc(env(safe-area-inset-top,0px) + 5rem);padding-bottom:5rem}
+.capa .marca{font-family:var(--disp);font-size:.8rem;letter-spacing:.32em;color:#8A6A34;font-weight:600}
+.capa h1{font-family:var(--disp);font-weight:700;color:#FFF;margin-top:1.6rem;
+  font-size:clamp(2.9rem,9.5vw,6.2rem);letter-spacing:-.03em;
+  text-shadow:0 2px 24px rgba(120,70,70,.28);max-width:12ch}
+.capa .sob{color:#5C4038;font-size:clamp(1rem,2.6vw,1.35rem);font-weight:600;margin:1.1rem 0 0}
+
+/* ---------- faixa dupla (texto | imagem) ---------- */
+.dupla{display:grid;grid-template-columns:1fr;background:var(--rosa)}
+@media(min-width:900px){.dupla{grid-template-columns:1fr 1fr}.dupla.inv>.lado-txt{order:2}}
+.lado-txt{padding:3.5rem max(20px,env(safe-area-inset-left,0px)) 3.5rem;display:flex;
+  flex-direction:column;justify-content:center;gap:1.1rem}
+@media(min-width:900px){.lado-txt{padding:5rem 4rem}}
+.lado-txt h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.lado-txt .destaque{font-family:var(--disp);font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:600;margin:0}
+.lado-txt p{margin:0;color:var(--tinta-suave);max-width:40ch}
+.lado-img{min-height:300px;background:var(--rosa-claro)}
+.lado-img img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.pilulas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+.pilulas span{font-family:var(--disp);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:600;padding:.62rem 1.5rem;border-radius:999px;color:var(--tinta)}
+
+/* ---------- blocos numerados ---------- */
+.porque{background:var(--creme);padding-block:4.5rem}
+.porque .trilho{position:relative;z-index:1}
+.porque h2{font-size:clamp(2rem,5vw,3.2rem);text-align:center;margin-bottom:2.5rem}
+.tres{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:760px){.tres{grid-template-columns:repeat(3,1fr)}}
+.tres div{padding:1.8rem;border-radius:22px;display:flex;gap:1rem;align-items:flex-start}
+.tres b{font-family:var(--disp);font-size:1.7rem;color:var(--dourado);font-weight:700;line-height:1}
+.tres span{font-weight:600;font-size:1.02rem}
+
+/* ---------- maquete 3D ---------- */
+.maq{position:relative;background:var(--rosa-claro);border-block:1px solid var(--linha)}
+.maq-palco{position:sticky;top:env(safe-area-inset-top,0px);height:min(86vh,720px);
+  display:grid;place-items:center;overflow:hidden}
+#lona{width:100%;height:100%;display:block}
+.maq-hud{position:absolute;left:0;right:0;bottom:0;pointer-events:none;
+  padding:1.25rem max(20px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,var(--rosa-claro) 18%,transparent)}
+.maq-hud .cap{max-width:1180px;margin-inline:auto}
+.maq-hud .eyebrow{display:block}
+.maq-hud h3{font-size:clamp(1.4rem,3.4vw,2.1rem);margin:.25rem 0 .2rem}
+.maq-hud p{margin:0;color:var(--tinta-suave);max-width:46ch;font-size:.95rem}
+.maq-passos{position:relative;z-index:1}
+.passo{height:86vh;display:flex;align-items:center;pointer-events:none}
+.carregando{position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--disp);color:var(--tinta-suave);font-size:.9rem;letter-spacing:.1em}
+
+/* ---------- galeria ---------- */
+.cheia{position:relative}
+.cheia img{width:100%;height:clamp(340px,62vh,620px);object-fit:cover}
+.cheia .sobre{position:absolute;left:0;right:0;bottom:0;
+  padding:2.5rem max(20px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,rgba(39,34,32,.72),transparent)}
+.cheia .sobre .trilho{padding-inline:0}
+.cheia h2{color:#FFF;font-size:clamp(1.8rem,4.6vw,3rem)}
+.cheia p{color:rgba(255,255,255,.92);margin:.5rem 0 0;max-width:44ch;font-weight:600}
+
+/* ---------- numeros ---------- */
+.nums{background:var(--rosa);padding-block:4.5rem}
+.nums-g{display:grid;gap:1.75rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:800px){.nums-g{grid-template-columns:repeat(4,1fr)}}
+.nums-g div{text-align:center}
+.nums-g .v{font-family:var(--disp);font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);
+  color:var(--tinta);line-height:1;font-variant-numeric:tabular-nums}
+.nums-g .l{font-size:.88rem;color:var(--tinta-suave);margin-top:.4rem;display:block}
+
+/* ---------- diretrizes ---------- */
+.dir{background:var(--creme);padding-block:4.5rem}
+.dir h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.4rem}
+.dir>.trilho>p{color:var(--tinta-suave);margin:0 0 2.5rem}
+.doze{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr);margin:0;padding:0;list-style:none}
+@media(min-width:720px){.doze{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.doze{grid-template-columns:repeat(4,1fr)}}
+.doze li{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:1.1rem 1.2rem;
+  display:flex;gap:.7rem;align-items:baseline;min-width:0}
+.doze b{font-family:var(--disp);color:var(--dourado);font-size:.9rem;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.doze span{font-weight:600;font-size:.95rem;line-height:1.35}
+
+/* ---------- rodape ---------- */
+footer{background:var(--tinta);color:var(--rosa);padding-block:3.5rem}
+footer .trilho{display:grid;gap:2rem}
+@media(min-width:760px){footer .trilho{grid-template-columns:1.2fr 1fr;align-items:start}}
+footer h2{font-size:clamp(1.8rem,4vw,2.6rem);color:#FFF}
+footer p{margin:.6rem 0 0;color:rgba(244,217,213,.8);font-size:.95rem;max-width:48ch}
+footer .eyebrow{color:var(--amarelo)}
+footer ol{margin:.6rem 0 0;padding-left:1.1rem;color:rgba(244,217,213,.92);font-size:.95rem}
+
+/* ---------- confete de terrazzo, gotas de calda, cantos moles ---------- */
+.confete{position:relative}
+.confete::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background-image:
+    radial-gradient(circle 5px at 14px 18px,var(--rosa-forte) 100%,transparent 0),
+    radial-gradient(circle 4px at 46px 52px,var(--salvia) 100%,transparent 0),
+    radial-gradient(circle 3px at 70px 24px,var(--amarelo) 100%,transparent 0),
+    radial-gradient(circle 4px at 28px 86px,var(--lilas) 100%,transparent 0),
+    radial-gradient(circle 3px at 92px 74px,var(--dourado) 100%,transparent 0),
+    radial-gradient(circle 5px at 60px 110px,var(--rosa-forte) 100%,transparent 0);
+  background-size:124px 132px;background-repeat:repeat}
+.calda{display:block;width:100%;height:34px;margin-bottom:-1px}
+.calda path{fill:var(--rosa)}
+.calda.creme path{fill:var(--creme)}
+.calda.papel path{fill:var(--papel)}
+
+/* ---------- vitrine de produtos ---------- */
+.loja{background:var(--rosa);padding-block:4.5rem 5.5rem;position:relative;overflow:hidden}
+.loja>.trilho{position:relative;z-index:1}
+.loja h2{font-size:clamp(2rem,5vw,3.2rem)}
+.loja>.trilho>p.int{color:var(--tinta-suave);margin:.7rem 0 2.5rem;max-width:48ch}
+.prateleira{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.prateleira{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.prateleira{grid-template-columns:repeat(5,1fr)}}
+.prod{background:var(--papel);border-radius:26px;padding:1.4rem 1rem 1.2rem;text-align:center;
+  border:1px solid var(--linha);display:flex;flex-direction:column;align-items:center;gap:.1rem;
+  box-shadow:0 6px 18px var(--sombra);transition:transform .3s cubic-bezier(.2,.9,.3,1.25)}
+.prod:hover,.prod:focus-within{transform:translateY(-7px)}
+.frasco{width:74px;height:104px;position:relative;margin-bottom:.9rem}
+.frasco .corpo{position:absolute;left:8px;right:8px;bottom:0;height:74px;border-radius:16px 16px 20px 20px;
+  background:linear-gradient(160deg,var(--sab) 0%,color-mix(in srgb,var(--sab) 72%,#fff) 48%,var(--sab) 100%);
+  box-shadow:inset -6px -4px 12px rgba(0,0,0,.12),inset 5px 4px 10px rgba(255,255,255,.55)}
+.frasco .gargalo{position:absolute;left:28px;right:28px;top:22px;height:18px;background:var(--sab);opacity:.9}
+.frasco .tampa{position:absolute;left:23px;right:23px;top:0;height:24px;border-radius:7px 7px 4px 4px;
+  background:linear-gradient(150deg,#E8CE93,var(--dourado) 55%,#9C7E3C);
+  box-shadow:0 2px 5px rgba(0,0,0,.16)}
+.frasco .brilho{position:absolute;left:16px;top:44px;width:11px;height:34px;border-radius:9px;
+  background:rgba(255,255,255,.55)}
+.prod b{font-family:var(--disp);font-size:1.06rem;font-weight:600;line-height:1.2}
+.prod .fam{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado);
+  font-weight:700;margin-top:.15rem}
+.prod .nt{font-size:.82rem;color:var(--tinta-suave);margin:.5rem 0 .7rem;line-height:1.45;min-height:3.4em}
+.prod .pr{font-family:var(--disp);font-weight:700;font-size:1.12rem;font-variant-numeric:tabular-nums}
+.prod .ml{font-size:.74rem;color:var(--tinta-suave);display:block;font-weight:600}
+.casq-nota{margin-top:2.5rem;background:var(--papel);border-radius:26px;padding:1.6rem 1.8rem;
+  display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;border:1px solid var(--linha)}
+.casq-nota .ic{font-size:2rem;line-height:1}
+.casq-nota p{margin:0;font-size:.95rem;color:var(--tinta-suave);max-width:60ch}
+.casq-nota b{color:var(--tinta);font-weight:700}
+
+/* ---------- ficha do produto ---------- */
+.prod{border:1px solid var(--linha);cursor:pointer;font:inherit;color:inherit;text-align:center}
+.prod[aria-pressed="true"]{outline:2px solid var(--rosa-forte);outline-offset:3px}
+.prod .pr{margin-top:auto;padding-top:.7rem}
+.ficha-prod{margin-top:1.5rem;background:var(--papel);border:1px solid var(--linha);border-radius:26px;
+  padding:1.8rem;display:grid;gap:1.6rem;grid-template-columns:1fr;align-items:start;
+  box-shadow:0 8px 24px var(--sombra)}
+@media(min-width:760px){.ficha-prod{grid-template-columns:auto 1fr;gap:2.2rem;padding:2.2rem 2.4rem}}
+.fp-frasco{width:118px;height:166px;position:relative;justify-self:center}
+.fp-frasco .corpo{position:absolute;left:13px;right:13px;bottom:0;height:118px;border-radius:26px 26px 32px 32px;
+  background:linear-gradient(160deg,var(--sab) 0%,color-mix(in srgb,var(--sab) 70%,#fff) 48%,var(--sab) 100%);
+  box-shadow:inset -9px -6px 18px rgba(0,0,0,.12),inset 8px 6px 15px rgba(255,255,255,.55)}
+.fp-frasco .gargalo{position:absolute;left:45px;right:45px;top:35px;height:28px;background:var(--sab);opacity:.9}
+.fp-frasco .tampa{position:absolute;left:37px;right:37px;top:0;height:38px;border-radius:11px 11px 6px 6px;
+  background:linear-gradient(150deg,#E8CE93,var(--dourado) 55%,#9C7E3C);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.fp-frasco .brilho{position:absolute;left:26px;top:70px;width:17px;height:54px;border-radius:14px;background:rgba(255,255,255,.55)}
+.fp-txt h3{font-size:clamp(1.6rem,3.6vw,2.3rem);margin:.1rem 0 .9rem}
+.fp-txt .fam{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado);font-weight:700}
+.piramide{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.1rem;margin:0 0 1.3rem;
+  border-left:3px solid var(--rosa-forte);padding-left:1.1rem}
+.piramide dt{font-family:var(--disp);font-weight:600;font-size:.86rem;color:var(--dourado)}
+.piramide dd{margin:0;font-size:.95rem}
+.fp-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;list-style:none;margin:0 0 1.1rem;padding:0}
+@media(min-width:620px){.fp-meta{grid-template-columns:repeat(4,1fr)}}
+.fp-meta b{font-family:var(--disp);font-size:1.05rem;display:block;font-weight:700}
+.fp-meta span{font-size:.74rem;color:var(--tinta-suave);letter-spacing:.06em;text-transform:uppercase}
+.fp-oc{margin:0;font-size:.93rem;color:var(--tinta-suave);border-top:1px solid var(--linha);padding-top:1rem}
+.fp-oc b{color:var(--tinta)}
+
+.vw-peca{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:12.5rem;z-index:5;
+  background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:.6rem .9rem;
+  max-width:min(300px,70vw);box-shadow:0 4px 16px var(--sombra)}
+.vw-peca b{display:block;font-family:var(--disp);font-size:.92rem;line-height:1.25}
+.vw-peca span{font-size:.75rem;color:var(--tinta-suave)}
+@media(max-width:760px){.vw-peca{bottom:auto;top:7.6rem;max-width:min(240px,62vw)}}
+.vw-camadas{max-height:9.4rem;overflow:auto;display:grid;gap:.18rem}
+.maq-fonte{max-width:62ch;margin:1.4rem auto 0;padding:0 16px;text-align:center;
+  font-size:.78rem;color:var(--tinta-suave)}
+.maq-fonte b{color:var(--tinta);font-weight:600}
+
+/* ---------- ficha dos ambientes ---------- */
+.ambs{background:var(--creme);padding:clamp(3.5rem,8vw,6.5rem) 0}
+.amb-grade{display:grid;gap:1.1rem;margin-top:2.2rem}
+@media(min-width:720px){.amb-grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.amb-grade{grid-template-columns:repeat(3,1fr)}}
+.amb{background:var(--papel);border:1px solid var(--linha);border-radius:22px;padding:1.5rem 1.6rem;
+  display:flex;flex-direction:column;gap:.85rem;box-shadow:0 4px 16px var(--sombra)}
+.amb>header{display:flex;gap:.9rem;align-items:flex-start}
+.amb-n{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.04em;
+  background:var(--rosa);color:var(--tinta);border-radius:999px;padding:.34rem .62rem;flex:none}
+.amb h3{font-size:1.18rem;margin:0;line-height:1.2}
+.amb-loc{font-size:.74rem;color:var(--tinta-suave);letter-spacing:.04em}
+.amb>p{margin:0;font-size:.93rem;color:var(--tinta-suave)}
+.amb-sp{display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;margin:0;
+  border-top:1px solid var(--linha);padding-top:.9rem;font-size:.84rem}
+.amb-sp dt{font-family:var(--disp);font-weight:600;color:var(--dourado);white-space:nowrap}
+.amb-sp dd{margin:0}
+
+/* ---------- interface do visualizador ---------- */
+#lona{cursor:grab;touch-action:none}
+#lona.arrastando{cursor:grabbing}
+#lona.andando{cursor:crosshair}
+.vw-barra{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+  align-items:flex-start;gap:.6rem;
+  justify-content:space-between;align-items:flex-start;
+  padding:.9rem max(16px,env(safe-area-inset-left,0px));pointer-events:none;z-index:3}
+.vw-barra>*{pointer-events:auto}
+.vw-modos{display:flex;background:var(--papel);border:1px solid var(--linha);border-radius:999px;padding:3px}
+.vw-modos button{font-family:var(--disp);font-size:.78rem;font-weight:600;letter-spacing:.04em;
+  border:0;background:none;color:var(--tinta-suave);padding:.5rem 1.05rem;border-radius:999px;cursor:pointer}
+.vw-modos button.on{background:var(--tinta);color:var(--creme)}
+.vw-cam{pointer-events:auto;background:var(--papel);border:1px solid var(--linha);
+  border-radius:16px;max-width:16rem;box-shadow:0 3px 14px var(--sombra)}
+.vw-cam summary{list-style:none;cursor:pointer;padding:.46rem .9rem;font-family:var(--disp);
+  font-size:.78rem;font-weight:600;letter-spacing:.03em;white-space:nowrap}
+.vw-cam summary::-webkit-details-marker{display:none}
+.vw-cam summary::after{content:" \25BE";color:var(--dourado)}
+.vw-cam[open] summary{border-bottom:1px solid var(--linha)}
+.vw-cam[open] summary::after{content:" \25B4"}
+.vw-camadas,#camadas{display:grid;gap:.3rem;padding:.6rem .9rem .75rem;max-height:13rem;overflow:auto}
+#camadas label{display:flex;align-items:center;gap:.42rem;font-size:.76rem;cursor:pointer;line-height:1.25}
+#camadas input{accent-color:var(--rosa-forte);margin:0;flex:none}
+.vw-camadas label{display:flex;align-items:center;gap:.38rem;background:var(--papel);
+  border:1px solid var(--linha);border-radius:999px;padding:.45rem .9rem;
+  font-size:.76rem;font-weight:600;color:var(--tinta-suave);cursor:pointer}
+.vw-camadas input{accent-color:var(--rosa-forte);margin:0}
+.vw-vistas{position:absolute;top:3.6rem;left:0;right:0;z-index:3;display:flex;gap:.4rem;overflow-x:auto;
+  padding:.3rem max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+.vw-vistas::-webkit-scrollbar{display:none}
+.vw-vistas button{flex:0 0 auto;font-size:.74rem;font-weight:600;font-family:var(--disp);
+  background:var(--papel);border:1px solid var(--linha);color:var(--tinta-suave);
+  border-radius:999px;padding:.42rem .9rem;cursor:pointer}
+.vw-vistas button.on{background:var(--rosa-forte);color:#fff;border-color:transparent}
+.vw-dica{font-size:.78rem!important;color:var(--tinta-suave);opacity:.85;margin-top:.45rem!important}
+#voltar-tour{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:7.5rem;z-index:4;
+  font-family:var(--disp);font-size:.78rem;font-weight:600;background:var(--tinta);color:var(--creme);
+  border:0;border-radius:999px;padding:.6rem 1.2rem;cursor:pointer;box-shadow:0 4px 14px var(--sombra)}
+.vw-dpad{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:7rem;z-index:4;
+  display:grid;gap:.3rem;justify-items:center}
+.vw-dpad>div{display:flex;gap:.3rem}
+.vw-dpad button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);
+  background:var(--papel);color:var(--tinta);font-size:.8rem;cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 2px 8px var(--sombra)}
+.vw-dpad button:active{background:var(--rosa-forte);color:#fff}
+@media(min-width:760px){.vw-dpad{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="capa">
+  <img src="img/capa.jpg" alt="Interior da loja conceito, com guarda-sol listrado e balcão de gelato">
+  <div class="trilho">
+    <p class="marca">DOCE PELE</p>
+    <h1>Todo perfume tem um sabor</h1>
+    <p class="sob">Proposta de loja conceito &bull; 49 m²</p>
+  </div>
+</header>
+
+<section class="dupla">
+  <div class="lado-txt">
+    <h2>Sorveteria ou perfumaria?</h2>
+    <p class="destaque">A dúvida é o convite.</p>
+    <p>De longe, gelateria.<br>De perto, perfume.<br>Na memória, Doce Pele.</p>
+    <div class="pilulas">
+      <span style="background:var(--amarelo)">Parar</span>
+      <span style="background:var(--salvia)">Entrar</span>
+      <span style="background:var(--lilas)">Fotografar</span>
+    </div>
+  </div>
+  <div class="lado-img"><img src="img/vitrine-gelato.jpg" alt="Cliente diante da vitrine refrigerada com frascos de perfume servidos sobre gelato"></div>
+</section>
+
+<section class="porque confete">
+  <div class="trilho">
+    <h2>Por que isso vende?</h2>
+    <div class="tres">
+      <div style="background:var(--rosa)"><b>01</b><span>Para o fluxo do corredor</span></div>
+      <div style="background:var(--salvia)"><b>02</b><span>Transforma prova em ritual</span></div>
+      <div style="background:var(--amarelo)"><b>03</b><span>Cria conteúdo espontâneo</span></div>
+    </div>
+  </div>
+</section>
+
+
+<svg class="calda creme" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v8c-24 0-24 14-48 14s-24-14-48-14-24 18-48 18-24-18-48-18-24 12-48 12-24-12-48-12-24 16-48 16-24-16-48-16-24 11-48 11-24-11-48-11-24 17-48 17-24-17-48-17-24 13-48 13-24-13-48-13-24 15-48 15-24-15-48-15-24 10-48 10-24-10-48-10-24 16-48 16-24-16-48-16-24 12-48 12-24-12-48-12-24 14-48 14-24-14-48-14z"/></svg>
+<section class="loja confete" id="produtos">
+  <div class="trilho">
+    <span class="eyebrow">A carta</span>
+    <h2>Dez sabores para levar</h2>
+    <p class="int">Cada perfume tem sua cuba no balcão, sua cor e sua pirâmide olfativa. Toque num frasco para abrir a ficha.</p>
+    <div class="prateleira" id="prateleira">
+      <button type="button" class="prod" data-i="0" aria-pressed="false">
+        <span class="frasco" style="--sab:#F0DFBC" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Baunilha</b><span class="fam">Gourmand</span>
+        <span class="pr">R$ 349<span class="ml">50 ml &middot; cuba 1</span></span>
+      </button>
+      <button type="button" class="prod" data-i="1" aria-pressed="false">
+        <span class="frasco" style="--sab:#D59A5B" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Caramelo</b><span class="fam">Âmbar doce</span>
+        <span class="pr">R$ 349<span class="ml">50 ml &middot; cuba 2</span></span>
+      </button>
+      <button type="button" class="prod" data-i="2" aria-pressed="false">
+        <span class="frasco" style="--sab:#BCADE0" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Lavanda</b><span class="fam">Aromático</span>
+        <span class="pr">R$ 329<span class="ml">50 ml &middot; cuba 3</span></span>
+      </button>
+      <button type="button" class="prod" data-i="3" aria-pressed="false">
+        <span class="frasco" style="--sab:#E79BB1" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Rosa</b><span class="fam">Floral</span>
+        <span class="pr">R$ 389<span class="ml">50 ml &middot; cuba 4</span></span>
+      </button>
+      <button type="button" class="prod" data-i="4" aria-pressed="false">
+        <span class="frasco" style="--sab:#CE5B78" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Framboesa</b><span class="fam">Frutal</span>
+        <span class="pr">R$ 329<span class="ml">50 ml &middot; cuba 5</span></span>
+      </button>
+      <button type="button" class="prod" data-i="5" aria-pressed="false">
+        <span class="frasco" style="--sab:#9AC3DE" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Azul Céu</b><span class="fam">Fresco</span>
+        <span class="pr">R$ 299<span class="ml">50 ml &middot; cuba 6</span></span>
+      </button>
+      <button type="button" class="prod" data-i="6" aria-pressed="false">
+        <span class="frasco" style="--sab:#AFC98C" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Pistache</b><span class="fam">Amadeirado</span>
+        <span class="pr">R$ 369<span class="ml">50 ml &middot; cuba 7</span></span>
+      </button>
+      <button type="button" class="prod" data-i="7" aria-pressed="false">
+        <span class="frasco" style="--sab:#8E5F8C" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Amora</b><span class="fam">Frutal escuro</span>
+        <span class="pr">R$ 369<span class="ml">50 ml &middot; cuba 8</span></span>
+      </button>
+      <button type="button" class="prod" data-i="8" aria-pressed="false">
+        <span class="frasco" style="--sab:#DCA468" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Doce de Leite</b><span class="fam">Gourmand</span>
+        <span class="pr">R$ 349<span class="ml">50 ml &middot; cuba 9</span></span>
+      </button>
+      <button type="button" class="prod" data-i="9" aria-pressed="false">
+        <span class="frasco" style="--sab:#F0B48C" aria-hidden="true">
+          <span class="gargalo"></span><span class="corpo"></span>
+          <span class="brilho"></span><span class="tampa"></span>
+        </span>
+        <b>Pêssego</b><span class="fam">Solar</span>
+        <span class="pr">R$ 319<span class="ml">50 ml &middot; balcão de giro</span></span>
+      </button>
+    </div>
+
+    <div class="ficha-prod" id="ficha" aria-live="polite"></div>
+
+    <div class="casq-nota">
+      <span class="ic" aria-hidden="true">&#127846;</span>
+      <p><b>Casquinha de presente.</b> Qualquer frasco sai da loja dentro de uma casquinha de papel acetinado, com fita de cetim e hot stamping dourado &mdash; a embalagem é parte do sabor.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+const P=[
+{n:"Baunilha",f:"Gourmand",c:"#F0DFBC",pr:349,cu:1,t:"Bergamota, pera",co:"Fava de Madagascar, heliotrópio",fu:"Leite condensado, sândalo, tonka",fx:"8 a 10 h",si:"média",oc:"dia a dia, trabalho"},
+{n:"Caramelo",f:"Âmbar doce",c:"#D59A5B",pr:349,cu:2,t:"Laranja confitada",co:"Açúcar queimado, flor de sal",fu:"Benjoim, âmbar, baunilha",fx:"10 a 12 h",si:"alta",oc:"noite, inverno"},
+{n:"Lavanda",f:"Aromático",c:"#BCADE0",pr:329,cu:3,t:"Bergamota, limão",co:"Lavandin da Provence, sálvia",fu:"Almíscar branco, cedro",fx:"6 a 8 h",si:"baixa",oc:"manhã, relaxar"},
+{n:"Rosa",f:"Floral",c:"#E79BB1",pr:389,cu:4,t:"Lichia, pimenta rosa",co:"Rosa damascena, peônia",fu:"Almíscar, madeira clara",fx:"8 a 10 h",si:"média",oc:"presente, encontro"},
+{n:"Framboesa",f:"Frutal",c:"#CE5B78",pr:329,cu:5,t:"Framboesa ácida, groselha",co:"Violeta, framboesa madura",fu:"Baunilha, musgo",fx:"6 a 8 h",si:"média",oc:"tarde, verão"},
+{n:"Azul Céu",f:"Fresco",c:"#9AC3DE",pr:299,cu:6,t:"Maresia, bergamota",co:"Melão branco, jasmim-d'água",fu:"Almíscar limpo, âmbar cinza",fx:"5 a 7 h",si:"baixa",oc:"esporte, calor"},
+{n:"Pistache",f:"Amadeirado",c:"#AFC98C",pr:369,cu:7,t:"Amêndoa verde",co:"Pistache tostado, íris",fu:"Vetiver, cedro, leite",fx:"9 a 11 h",si:"média",oc:"outono, noite"},
+{n:"Amora",f:"Frutal escuro",c:"#8E5F8C",pr:369,cu:8,t:"Cassis, ameixa",co:"Amora madura, rosa escura",fu:"Pachuli, baunilha preta",fx:"10 a 12 h",si:"alta",oc:"inverno, noite"},
+{n:"Doce de Leite",f:"Gourmand",c:"#DCA468",pr:349,cu:9,t:"Canela, laranja",co:"Leite cozido, rapadura",fu:"Tonka, sândalo cremoso",fx:"10 a 12 h",si:"alta",oc:"frio, aconchego"},
+{n:"Pêssego",f:"Solar",c:"#F0B48C",pr:319,cu:0,t:"Néctar de pêssego",co:"Flor de laranjeira, damasco",fu:"Almíscar dourado, baunilha",fx:"6 a 8 h",si:"média",oc:"primavera, dia"}
+];
+const gr=document.getElementById('prateleira'), fi=document.getElementById('ficha');
+function abrir(k){
+  const x=P[k];
+  fi.innerHTML=
+   '<div class="fp-frasco" style="--sab:'+x.c+'"><span class="gargalo"></span><span class="corpo"></span><span class="brilho"></span><span class="tampa"></span></div>'+
+   '<div class="fp-txt"><span class="fam">'+x.f+'</span><h3>'+x.n+'</h3>'+
+   '<dl class="piramide">'+
+     '<dt>Saída</dt><dd>'+x.t+'</dd>'+
+     '<dt>Coração</dt><dd>'+x.co+'</dd>'+
+     '<dt>Fundo</dt><dd>'+x.fu+'</dd>'+
+   '</dl>'+
+   '<ul class="fp-meta"><li><b>'+x.fx+'</b><span>fixação</span></li>'+
+     '<li><b>'+x.si+'</b><span>projeção</span></li>'+
+     '<li><b>'+(x.cu?('nº '+x.cu):'giro')+'</b><span>cuba no balcão</span></li>'+
+     '<li><b>R$ '+x.pr+'</b><span>50 ml</span></li></ul>'+
+   '<p class="fp-oc">Indicado para <b>'+x.oc+'</b>. Prove na Ilha de Prova, em papel olfativo, antes de levar na casquinha.</p></div>';
+  [...gr.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+}
+[...gr.children].forEach((b,k)=>b.addEventListener('click',()=>abrir(k)));
+abrir(3);
+})();
+</script>
+<svg class="calda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 0h1200v8c-24 0-24 14-48 14s-24-14-48-14-24 18-48 18-24-18-48-18-24 12-48 12-24-12-48-12-24 16-48 16-24-16-48-16-24 11-48 11-24-11-48-11-24 17-48 17-24-17-48-17-24 13-48 13-24-13-48-13-24 15-48 15-24-15-48-15-24 10-48 10-24-10-48-10-24 16-48 16-24-16-48-16-24 12-48 12-24-12-48-12-24 14-48 14-24-14-48-14z" fill="var(--rosa)"/></svg>
+
+<section class="maq" id="maquete">
+  <div class="maq-palco">
+    <canvas id="lona"></canvas>
+    <div class="carregando" id="carregando">abrindo o modelo&hellip;</div>
+
+    <div class="vw-barra">
+      <div class="vw-modos" role="group" aria-label="Modo de navegação">
+        <button type="button" id="m-orbita" class="on">Orbitar</button>
+        <button type="button" id="m-andar">Entrar na loja</button>
+      </div>
+      <details class="vw-cam"><summary>Camadas do modelo</summary><div id="camadas"></div></details>
+    </div>
+
+    <div class="vw-vistas" id="vistas" role="group" aria-label="Pontos de vista"></div>
+
+    <div class="maq-hud"><div class="cap">
+      <span class="eyebrow" id="hud-tag">Volume geral</span>
+      <h3 id="hud-tit">7,00 × 7,00 m</h3>
+      <p id="hud-txt">Role a página para percorrer, ou arraste para girar você mesma.</p>
+      <p class="vw-dica" id="dica">Arraste para girar &middot; roda ou pinça para aproximar &middot; toque numa peça para ver a medida</p>
+    </div></div>
+
+    <div class="vw-peca" id="peca" hidden></div>
+
+    <button type="button" id="voltar-tour" hidden>Voltar ao percurso</button>
+    <div class="vw-dpad" id="dpad" hidden>
+      <button type="button" data-d="f" aria-label="Andar para a frente">&#9650;</button>
+      <div><button type="button" data-d="l" aria-label="Virar à esquerda">&#9664;</button>
+      <button type="button" data-d="b" aria-label="Andar para trás">&#9660;</button>
+      <button type="button" data-d="r" aria-label="Virar à direita">&#9654;</button></div>
+    </div>
+  </div>
+  <div class="maq-passos">
+    <div class="passo" data-cena="0"></div><div class="passo" data-cena="1"></div>
+    <div class="passo" data-cena="2"></div><div class="passo" data-cena="3"></div>
+    <div class="passo" data-cena="4"></div><div class="passo" data-cena="5"></div>
+    <div class="passo" data-cena="6"></div>
+  </div>
+  <p class="maq-fonte">Modelo gerado a partir do arquivo <b>DocePele_Executivo_LayOut_v19.skp</b> &mdash;
+  1.781 volumes nas posições, dimensões e cores de material do próprio projeto.</p>
+</section>
+
+<section class="ambs" id="ambientes">
+  <div class="trilho">
+    <span class="eyebrow">A loja, peça por peça</span>
+    <h2>Nove ambientes em 49 metros quadrados</h2>
+    <p class="int">Cada peça do projeto com sua cota, seu material e seu papel no percurso de quem entra. As pendências que ainda estão em estudo estão escritas junto, não escondidas.</p>
+    <div class="amb-grade">
+    <article class="amb">
+      <header><span class="amb-n">01</span><div><h3>Vitrine de gelato</h3><span class="amb-loc">Fachada, lado esquerdo</span></div></header>
+      <p>A primeira coisa que se vê do corredor. Cuba refrigerada com os dez sabores em bandeja, dentro de um volume que sobe 5,00 m até o limite do pé-direito do shopping — a loja se anuncia pela altura, não pela testeira.</p>
+      <dl class="amb-sp"><dt>Dimensões</dt><dd>1,86 × 1,11 m · altura 5,00 m</dd><dt>Bancada</dt><dd>Quartzo branco 20 mm, nariz boleado</dd><dt>Refrigeração</dt><dd>Cuba de encaixe, 0 a 4 °C</dd><dt>Luz</dt><dd>Fita 9,6 W/m 2700 K dentro da cuba</dd><dt>Função</dt><dd>Para o passante e explica a loja em 3 s</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">02</span><div><h3>Balcão de sabores</h3><span class="amb-loc">Parede esquerda, x 0 a 1,72</span></div></header>
+      <p>O coração comercial. Nove cubas de inox alinhadas no passo de 0,255 m, uma por sabor da linha fixa — o décimo entra em rotação sazonal. O cliente escolhe apontando, como numa gelateria.</p>
+      <dl class="amb-sp"><dt>Dimensões</dt><dd>1,72 × 4,00 m · altura 1,11 m</dd><dt>Cubas</dt><dd>9 un. inox 304, 36 × 20 cm, passo 0,255 m</dd><dt>Frente</dt><dd>MDF laqueado rosa #F4D9D5, rodapé recuado 7 cm</dd><dt>Topo</dt><dd>Quartzo branco, escorredor embutido</dd><dt>Pendência</dt><dd>Vão de 0,42 m entre a frente e as banquetas — revisar para 0,60 m</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">03</span><div><h3>Ilha de prova</h3><span class="amb-loc">Centro geométrico, 3,50 / 3,50</span></div></header>
+      <p>Onde a venda vira ritual. Mesa redonda com papéis olfativos, borrifadores e um espelho baixo. Em cima dela, o guarda-sol listrado de 2,82 m que dá o teto da cena e aparece em toda foto.</p>
+      <dl class="amb-sp"><dt>Mesa</dt><dd>Ø 1,68 m · altura 1,11 m (balcão em pé)</dd><dt>Guarda-sol</dt><dd>Ø 2,82 m, eixo em +3,65 m, lona listrada</dd><dt>Banquetas</dt><dd>8 un. raio 1,11 m, assento 0,64 m</dd><dt>Luz</dt><dd>Pendente central 3000 K + luz rasante na lona</dd><dt>Pendência</dt><dd>0,79 m de passagem no fundo da ilha — abaixo do confortável</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">04</span><div><h3>Casquinha gigante</h3><span class="amb-loc">Fachada, lado direito</span></div></header>
+      <p>O ícone. Casquinha de 2,92 m de altura na entrada, em fibra pintada, que funciona como ponto de encontro e marco de localização dentro do shopping.</p>
+      <dl class="amb-sp"><dt>Dimensões</dt><dd>1,14 × 1,22 m · altura 2,92 m</dd><dt>Material</dt><dd>Fibra de vidro pintada PU, verniz fosco</dd><dt>Base</dt><dd>Peanha de 0,15 m, fixação ao contrapiso</dd><dt>Função</dt><dd>Marco de encontro e âncora das fotos de entrada</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">05</span><div><h3>Nichos de exposição</h3><span class="amb-loc">Parede direita, x 6,60 a 7,00</span></div></header>
+      <p>A estante dos frascos. Caixas iluminadas uma a uma, com a profundidade curta de 0,40 m para que o produto fique no plano da parede e o cliente não precise entrar na estante.</p>
+      <dl class="amb-sp"><dt>Dimensões</dt><dd>0,40 × 3,10 m · altura 2,40 m</dd><dt>Divisões</dt><dd>Módulos de 0,62 m, prateleiras a cada 0,40 m</dd><dt>Acabamento</dt><dd>Laca sálvia #B9D4B8 por dentro, borda dourada</dd><dt>Luz</dt><dd>Fita 9,6 W/m 3000 K na testeira de cada nicho</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">06</span><div><h3>Parede de selfie</h3><span class="amb-loc">Fundo direito, x 4,15 a 4,25</span></div></header>
+      <p>A engrenagem do boca a boca. Painel cego de 1,30 m de largura com o letreiro da marca e luz frontal controlada — nasce para ser fotografado e carrega a hashtag.</p>
+      <dl class="amb-sp"><dt>Painel</dt><dd>0,10 × 1,30 m · altura 2,60 m</dd><dt>Grafismo</dt><dd>Letreiro em acrílico, confete de terrazzo aplicado</dd><dt>Luz</dt><dd>Dois spots frontais 3000 K, IRC 90, sem contraluz</dd><dt>Função</dt><dd>Conteúdo espontâneo: a loja é divulgada por quem entra</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">07</span><div><h3>Escada do mezanino</h3><span class="amb-loc">Fundo esquerdo</span></div></header>
+      <p>Acesso ao segundo pavimento. Dezesseis degraus de 0,20 m de espelho, encostados na parede do fundo para liberar o centro da loja.</p>
+      <dl class="amb-sp"><dt>Dimensões</dt><dd>3,61 × 0,70 m em planta</dd><dt>Degraus</dt><dd>16 un. · espelho 0,20 m · piso 0,27 m</dd><dt>Guarda-corpo</dt><dd>Tubo metálico pintado, h 0,95 m</dd><dt>Pendência</dt><dd>0,70 m de largura — conferir contra a exigência de incêndio do shopping</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">08</span><div><h3>Mezanino</h3><span class="amb-loc">y 5,00 a 7,00, piso em +3,20</span></div></header>
+      <p>Catorze metros quadrados sobre o fundo da loja: estoque fechado, apoio de equipe e um mirante com três janelas redondas que devolvem a vista para o salão.</p>
+      <dl class="amb-sp"><dt>Área</dt><dd>14,00 m² · laje em +2,95 m, piso em +3,20 m</dd><dt>Janelas</dt><dd>3 un. circulares Ø 0,69 m, eixos em x 1,195 / 3,495 / 5,795</dd><dt>Pé-direito</dt><dd>2,95 m no térreo, 2,40 m sob a laje do mezanino</dd><dt>Pendência</dt><dd>Porta do estoque na ponta oposta à escada — reposicionar</dd></dl>
+    </article>
+    <article class="amb">
+      <header><span class="amb-n">09</span><div><h3>Teto de calda</h3><span class="amb-loc">Toda a área do salão</span></div></header>
+      <p>O gesto que une tudo. Forro recortado em onda, como calda escorrendo, que esconde a estrutura e o ar-condicionado do shopping e devolve uma fantasia contínua sobre a cabeça do cliente.</p>
+      <dl class="amb-sp"><dt>Cota</dt><dd>Borda em +2,95 m, pontos de onda descendo a +2,70 m</dd><dt>Material</dt><dd>Gesso acartonado curvo, pintura acetinada rosa</dd><dt>Pilar</dt><dd>0,60 × 0,60 m em x 3,20 a 3,80, h 6,45 m — fica aparente de propósito</dd><dt>Luz</dt><dd>Fita de borda 9,6 W/m — troca que derruba a carga de 27 para 18 W/m²</dd></dl>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="cheia">
+  <img src="img/fachada.jpg" alt="Fachada da loja no shopping, com arco rosa e casquinha gigante na entrada">
+  <div class="sobre"><div class="trilho">
+    <span class="eyebrow" style="color:var(--amarelo)">Ver de longe</span>
+    <h2>Um ícone de 2,80 m antes mesmo da entrada</h2>
+    <p>A casquinha para o passante no corredor. Depois dela, o vão de 3,00 m abre a loja inteira.</p>
+  </div></div>
+</section>
+
+<section class="dupla inv">
+  <div class="lado-txt">
+    <span class="eyebrow">O guarda-sol</span>
+    <h2>O obstáculo vira o coração da loja</h2>
+    <p class="destaque">Provar, conversar, escolher.</p>
+    <p>O pilar de concreto de 60 × 60 não podia sair. Virou mastro: a copa de 2,82 m cobre a Ilha de Prova e oito banquetas em anel.</p>
+  </div>
+  <div class="lado-img"><img src="img/guarda-sol.jpg" alt="Ilha de prova circular sob guarda-sol listrado em rosa e verde"></div>
+</section>
+
+<section class="cheia">
+  <img src="img/balcao.jpg" alt="Balcão de gelateria com cubas de inox e frascos de perfume servidos como sorvete">
+  <div class="sobre"><div class="trilho">
+    <span class="eyebrow" style="color:var(--amarelo)">O balcão-gelateria</span>
+    <h2>Dez sabores, um jeito inesquecível de servir</h2>
+    <p>Cubas de inox 36 × 20 embutidas no tampo de quartzo. A prova acontece de pé, no balcão, como quem escolhe casquinha.</p>
+  </div></div>
+</section>
+
+<section class="dupla">
+  <div class="lado-txt">
+    <span class="eyebrow">A máquina de soft</span>
+    <h2>Borrifar, aproximar, sentir</h2>
+    <p>A prova vira um pequeno espetáculo — e a casquinha, uma lembrança que sai da loja na mão do cliente.</p>
+  </div>
+  <div class="lado-img"><img src="img/soft.jpg" alt="Estação de prova com máquina de perfume soft e casquinhas"></div>
+</section>
+
+<section class="cheia">
+  <img src="img/selfie.jpg" alt="Canto da selfie com painel em arco, pufes e tapete redondo">
+  <div class="sobre"><div class="trilho">
+    <span class="eyebrow" style="color:var(--amarelo)">O canto da selfie</span>
+    <h2>#MeuSaborDocePele</h2>
+    <p>A loja sai do shopping e entra no feed. Painel em arco, dois pufes e luz desenhada para o celular.</p>
+  </div></div>
+</section>
+
+<section class="dupla inv">
+  <div class="lado-txt">
+    <span class="eyebrow">Teto de calda</span>
+    <h2>Esconde a técnica, revela a fantasia</h2>
+    <p>A 5,00 m, o forro escorre como cobertura de sorvete e some com dutos, trilhos e drivers. O pé-direito livre do salão fica em 2,95 m sob o mezanino.</p>
+  </div>
+  <div class="lado-img"><img src="img/teto-calda.jpg" alt="Teto de calda rosa escorrendo sobre o salão"></div>
+</section>
+
+<section class="nums">
+  <div class="trilho">
+    <span class="eyebrow">O que tem na loja</span>
+    <h2 style="font-size:clamp(1.9rem,4.4vw,2.8rem);margin:.3rem 0 2.5rem">A régua técnica da experiência</h2>
+    <div class="nums-g">
+      <div><span class="v">49 m²</span><span class="l">loja conceito, 7 × 7 m</span></div>
+      <div><span class="v">10</span><span class="l">sabores da marca</span></div>
+      <div><span class="v">4</span><span class="l">famílias olfativas</span></div>
+      <div><span class="v">5,00 m</span><span class="l">teto de calda</span></div>
+      <div><span class="v">3,65 m</span><span class="l">guarda-sol</span></div>
+      <div><span class="v">2,95 m</span><span class="l">pé-direito livre</span></div>
+      <div><span class="v">5</span><span class="l">setores</span></div>
+      <div><span class="v">3</span><span class="l">fluxos</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <div class="trilho">
+    <span class="eyebrow">Diretrizes</span>
+    <h2>Doze regras para uma experiência inteira</h2>
+    <p>Regras simples que guiam forma, cor, material, luz e fachada.</p>
+    <ol class="doze">
+      <li><b>01</b><span>Forma arredondada</span></li>
+      <li><b>02</b><span>Arcos como portal</span></li>
+      <li><b>03</b><span>Paleta comestível</span></li>
+      <li><b>04</b><span>Dourado pontual</span></li>
+      <li><b>05</b><span>Textura tátil</span></li>
+      <li><b>06</b><span>Marcenaria que serve</span></li>
+      <li><b>07</b><span>Luz que apetece</span></li>
+      <li><b>08</b><span>Vitrine que para</span></li>
+      <li><b>09</b><span>Prova no centro</span></li>
+      <li><b>10</b><span>Serviço invisível</span></li>
+      <li><b>11</b><span>Cenário fotografável</span></li>
+      <li><b>12</b><span>Setenta por cento creme</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="trilho">
+    <div>
+      <span class="eyebrow">Obrigada</span>
+      <h2>Doce Pele</h2>
+      <p>Projeto acadêmico de arquitetura de interiores. Loja conceito de 7,00 × 7,00 m em shopping, com mezanino de serviço, caderno executivo em A3 e modelagem tridimensional.</p>
+    </div>
+    <div>
+      <span class="eyebrow">Autoria</span>
+      <ol><li>Alessa Fleming</li><li>Leonardo Borges Lima</li><li>Luciana Regina Cervino</li></ol>
+      <p>Universidade Cruzeiro do Sul — Arquitetura e Urbanismo<br>novembro de 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="dados-loja">{"cam":["Casca, piso e estrutura","Fachada e casquinha","Teto de calda","Balcão, vitrine e nichos","Ilha de prova e guarda-sol","Canto da selfie e mezanino","Produtos e embalagens","Mobiliário solto, luz e flores","Contexto do shopping"],"mat":[[245,238,229,1.0],[226,224,220,1.0],[255,238,196,1.0],[205,166,90,1.0],[160,214,186,1.0],[186,140,96,1.0],[247,242,235,1.0],[206,168,96,1.0],[250,238,208,1.0],[214,180,112,1.0],[246,198,208,1.0],[219,206,238,1.0],[250,214,190,1.0],[200,224,240,1.0],[196,230,214,1.0],[228,238,235,0.59],[226,216,242,1.0],[206,234,220,1.0],[246,212,220,1.0],[250,238,206,1.0],[250,218,200,1.0],[244,206,216,1.0],[248,226,230,1.0],[220,233,238,1.0],[235,211,158,1.0],[218,238,228,1.0],[255,120,180,1.0],[60,42,34,1.0],[240,150,175,1.0],[255,214,90,1.0],[240,90,140,1.0],[252,248,240,1.0],[120,200,170,1.0],[140,180,240,1.0],[222,190,140,1.0],[236,120,160,1.0],[185,211,168,1.0],[92,56,40,1.0],[239,169,163,1.0],[110,255,200,1.0],[255,70,165,1.0],[255,240,200,1.0],[255,150,190,1.0],[255,176,204,1.0],[255,250,248,1.0],[238,180,186,1.0],[205,70,110,1.0],[238,138,170,1.0],[147,178,126,1.0],[37,94,26,1.0],[255,255,255,1.0],[160,220,190,0.73],[245,160,190,0.73],[150,195,240,0.73],[250,185,150,0.73],[190,170,230,0.73],[250,228,175,0.73],[255,255,255,1.0],[244,231,206,1.0],[236,150,172,1.0],[33,33,33,1.0],[221,170,98,1.0],[255,190,210,1.0],[185,240,215,1.0],[255,240,205,1.0],[246,246,244,1.0],[215,215,215,1.0],[178,179,179,1.0],[231,175,168,1.0],[164,209,187,1.0],[205,210,213,1.0],[252,250,245,1.0],[250,236,200,1.0],[205,190,235,1.0],[240,170,190,1.0],[196,160,118,1.0],[170,220,196,1.0],[240,240,236,1.0],[207,197,182,1.0],[233,214,174,1.0],[235,245,250,0.24],[236,174,188,1.0],[150,184,156,1.0],[238,160,180,1.0],[240,189,182,1.0],[195,211,180,1.0],[192,57,43,1.0],[199,177,179,1.0],[240,140,170,1.0],[252,246,236,1.0],[169,199,154,1.0],[240,170,163,1.0],[215,235,242,0.27],[181,118,47,1.0],[165,151,156,1.0],[197,208,174,1.0],[198,213,223,1.0],[217,160,163,1.0],[235,200,193,1.0],[213,203,226,1.0],[200,153,106,1.0],[150,195,240,0.73],[190,170,230,0.73],[245,160,190,0.73],[250,220,150,0.73],[160,214,186,0.73],[225,90,130,0.73],[160,214,186,0.73],[190,170,230,0.73],[250,220,150,0.73],[225,240,245,0.27],[252,250,245,1.0],[250,240,222,1.0],[205,150,100,0.73],[140,80,140,0.73],[170,215,150,0.73],[150,195,240,0.73],[225,90,130,0.73],[245,160,190,0.73],[190,170,230,0.73],[220,160,90,0.73],[250,232,190,0.73],[46,63,51,1.0],[255,235,170,0.18],[200,175,255,0.18],[140,255,210,0.18],[255,140,190,0.18],[190,170,230,0.73],[245,150,185,0.73],[160,220,190,0.73],[255,246,220,1.0],[195,165,255,1.0],[255,232,150,1.0],[255,175,130,1.0],[255,214,226,1.0],[70,75,72,1.0],[234,220,200,1.0],[243,211,204,1.0],[58,71,62,1.0],[214,204,189,1.0],[238,227,213,1.0],[150,150,146,1.0],[250,240,222,1.0],[234,146,180,1.0],[147,178,126,1.0],[86,118,74,1.0]],"pec":[[8,0,5.075,3.25,-3.775,2.85,6.5,0.25,0,"Loja_Vizinha_Dir_Frente"],[8,0,-5.075,3.25,-3.775,2.85,6.5,0.25,0,"Loja_Vizinha_Esq_Frente"],[8,0,0.0,-0.01,-5.575,13.0,0.02,3.85,1,"Piso_Corredor_Shopping"],[0,2,-0.05,6.43,1.86,0.3,0.04,0.3,2,"Hall_Escada_Plafon_LED_D30"],[0,0,0.78,3.208,2.53,0.04,0.015,0.06,3,"Guia_Piso_Latao"],[0,0,0.754,4.25,1.71,0.012,0.14,0.04,3,"Puxador_Concha_Latao_Lado_Hall"],[0,0,0.81,4.25,1.71,0.02,0.3,0.02,3,"Puxador_Barra_Latao_Lado_Comodo"],[0,0,0.754,5.3,2.38,0.012,0.07,0.07,3,"Roldana_Latao_2"],[0,0,0.754,5.3,1.76,0.012,0.07,0.07,3,"Roldana_Latao_1"],[0,0,0.77,5.355,2.53,0.04,0.04,1.84,3,"Trilho_Aparente_Latao_184cm"],[0,0,0.78,4.27,2.07,0.04,2.12,0.92,4,"Folha_de_Correr_MDF_Laca_92x212_e40"],[0,0,0.695,5.285,2.07,0.11,0.03,0.86,5,"Marco_Freijo_Travessa"],[0,0,0.695,4.235,2.485,0.11,2.07,0.03,5,"Marco_Freijo_Ombreira_Norte"],[0,0,0.695,4.235,1.655,0.11,2.07,0.03,5,"Marco_Freijo_Ombreira_Sul"],[0,0,0.695,4.825,2.544,0.09,3.25,1.912,6,"Divisoria_Drywall_e90_h325_Leste"],[6,0,2.6,0.14,2.86,0.216,0.279,0.102,7,"Emb_Sacola_4"],[6,0,2.83,0.165,2.62,0.254,0.329,0.119,7,"Emb_Sacola_4"],[6,2,1.365,0.548,1.8,0.094,0.097,0.094,8,"Emb_Pote_Gelato_Perfume_3"],[6,0,1.137,0.546,1.804,0.094,0.092,0.087,9,"Emb_Caixa_Presente_Laco_3DW_4"],[6,0,3.405,1.333,0.755,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_8"],[6,0,3.405,1.333,0.595,0.072,0.135,0.072,11,"Emb_Caixa_Perfume_50ml_5"],[6,0,3.405,0.833,0.755,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_7"],[6,0,3.405,0.833,0.595,0.072,0.135,0.072,11,"Emb_Caixa_Perfume_50ml_4"],[6,0,3.405,0.417,0.755,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_6"],[6,0,3.405,0.417,0.595,0.072,0.135,0.072,11,"Emb_Caixa_Perfume_50ml_3"],[6,0,3.405,1.333,-0.02,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_8"],[6,0,3.405,1.333,-0.18,0.072,0.135,0.072,8,"Emb_Caixa_Perfume_50ml_5"],[6,0,3.405,0.833,-0.02,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_7"],[6,0,3.405,0.833,-0.18,0.072,0.135,0.072,8,"Emb_Caixa_Perfume_50ml_4"],[6,0,3.405,0.417,-0.02,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_6"],[6,0,3.405,0.417,-0.18,0.072,0.135,0.072,8,"Emb_Caixa_Perfume_50ml_3"],[6,0,3.405,1.333,-0.795,0.072,0.135,0.072,13,"Emb_Caixa_Perfume_50ml_4"],[6,0,3.405,1.333,-0.955,0.072,0.135,0.072,14,"Emb_Caixa_Perfume_50ml_4"],[6,0,3.405,0.833,-0.795,0.072,0.135,0.072,13,"Emb_Caixa_Perfume_50ml_3"],[6,0,3.405,0.833,-0.955,0.072,0.135,0.072,14,"Emb_Caixa_Perfume_50ml_3"],[6,0,3.405,0.417,-0.795,0.072,0.135,0.072,13,"Emb_Caixa_Perfume_50ml_2"],[6,0,3.405,0.417,-0.955,0.072,0.135,0.072,14,"Emb_Caixa_Perfume_50ml_2"],[6,0,3.405,1.333,-1.57,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_5"],[6,0,3.405,1.333,-1.73,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_5"],[6,0,3.405,0.833,-1.57,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_4"],[6,0,3.405,0.833,-1.73,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_4"],[6,0,3.405,0.417,-1.57,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_3"],[6,0,3.405,0.417,-1.73,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_3"],[6,0,0.467,1.018,-0.467,0.102,0.135,0.102,11,"Emb_Caixa_Perfume_50ml_2"],[6,2,-0.466,0.999,-0.466,0.095,0.097,0.093,14,"Emb_Pote_Gelato_Perfume_3"],[6,0,-0.467,1.018,0.467,0.102,0.135,0.102,8,"Emb_Caixa_Perfume_50ml_2"],[6,2,0.466,0.999,0.466,0.095,0.097,0.093,10,"Emb_Pote_Gelato_Perfume_4"],[6,2,-2.135,0.849,-1.64,0.094,0.097,0.094,10,"Emb_Pote_Gelato_Perfume_3"],[6,0,-2.547,0.861,-1.735,0.121,0.122,0.11,9,"Emb_Caixa_Presente_Laco_3DW_3"],[6,0,-2.595,0.965,-1.055,0.078,0.329,0.244,7,"Emb_Sacola_3"],[6,0,-2.5,0.965,-1.055,0.078,0.329,0.244,7,"Emb_Sacola_3"],[6,0,-1.75,1.687,-2.604,0.204,0.274,0.065,7,"Emb_Sacola_2"],[6,0,-1.75,1.387,-2.604,0.204,0.274,0.065,7,"Emb_Sacola_2"],[6,0,-1.75,1.087,-2.604,0.204,0.274,0.065,7,"Emb_Sacola_2"],[6,0,-3.15,1.687,-2.604,0.204,0.274,0.065,7,"Emb_Sacola_1"],[6,0,-3.15,1.387,-2.604,0.204,0.274,0.065,7,"Emb_Sacola_1"],[6,0,-3.15,1.087,-2.604,0.204,0.274,0.065,7,"Emb_Sacola_1"],[6,2,-2.155,1.736,-2.575,0.094,0.097,0.094,11,"Emb_Pote_Gelato_Perfume_2"],[6,2,-2.264,1.736,-2.575,0.095,0.097,0.094,14,"Emb_Pote_Gelato_Perfume_2"],[6,2,-2.4,1.754,-2.57,0.04,0.132,0.04,142,"Frasco_Padrao_3"],[6,0,-2.485,1.756,-2.6,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_2"],[6,0,-2.565,1.756,-2.6,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_2"],[6,0,-2.75,1.747,-2.571,0.178,0.118,0.185,8,"Emb_Chapeleira_Presente_1"],[6,0,-2.058,1.361,-2.584,0.089,0.107,0.076,9,"Emb_Caixa_Presente_Laco_3DW_2"],[6,2,-2.248,1.454,-2.575,0.095,0.097,0.094,8,"Emb_Pote_Gelato_Perfume_2"],[6,2,-2.196,1.357,-2.575,0.095,0.097,0.094,10,"Emb_Pote_Gelato_Perfume_2"],[6,2,-2.3,1.357,-2.575,0.096,0.097,0.094,14,"Emb_Pote_Gelato_Perfume_1"],[6,2,-2.5,1.374,-2.535,0.04,0.132,0.04,142,"Frasco_Padrao_2"],[6,2,-2.58,1.374,-2.535,0.04,0.132,0.04,142,"Frasco_Padrao_1"],[6,0,-2.46,1.375,-2.615,0.072,0.135,0.072,13,"Emb_Caixa_Perfume_50ml_1"],[6,0,-2.54,1.375,-2.615,0.072,0.135,0.072,12,"Emb_Caixa_Perfume_50ml_1"],[6,0,-2.62,1.375,-2.615,0.072,0.135,0.072,11,"Emb_Caixa_Perfume_50ml_1"],[6,0,-2.8,1.367,-2.58,0.116,0.119,0.136,11,"Emb_Caixa_Perfume_Aberta_3DW_1"],[6,2,-2.138,1.056,-2.56,0.095,0.097,0.094,8,"Emb_Pote_Gelato_Perfume_1"],[6,2,-2.085,0.959,-2.56,0.094,0.097,0.094,10,"Emb_Pote_Gelato_Perfume_1"],[6,2,-2.19,0.959,-2.56,0.096,0.097,0.094,11,"Emb_Pote_Gelato_Perfume_1"],[6,0,-2.375,0.978,-2.495,0.072,0.135,0.072,8,"Emb_Caixa_Perfume_50ml_1"],[6,0,-2.335,0.978,-2.57,0.072,0.135,0.072,14,"Emb_Caixa_Perfume_50ml_1"],[6,0,-2.415,0.978,-2.57,0.072,0.135,0.072,10,"Emb_Caixa_Perfume_50ml_1"],[6,0,-2.58,0.987,-2.56,0.128,0.153,0.108,9,"Emb_Caixa_Presente_Laco_3DW_1"],[6,0,-2.8,0.969,-2.551,0.178,0.118,0.185,10,"Emb_Chapeleira_Presente_1"],[0,3,2.3,4.1,1.543,0.69,0.69,0.008,15,"Janela_Bola_3_Vidro_Canelado_8mm_D690"],[0,3,2.3,4.1,1.497,1.04,1.04,0.002,16,"Janela_Bola_3_Anel_Pintado_Pastel"],[0,3,2.3,4.1,1.593,0.75,0.75,0.01,3,"Janela_Bola_3_Aro_Latao_Interno"],[0,3,2.3,4.1,1.488,0.78,0.78,0.02,3,"Janela_Bola_3_Aro_Latao_D780"],[0,3,2.3,4.1,1.543,0.71,0.71,0.09,3,"Janela_Bola_3_Luva_Latao_Vao"],[0,3,0.0,4.1,1.543,0.69,0.69,0.008,15,"Janela_Bola_2_Vidro_Canelado_8mm_D690"],[0,3,0.0,4.1,1.497,1.04,1.04,0.002,17,"Janela_Bola_2_Anel_Pintado_Pastel"],[0,3,0.0,4.1,1.593,0.75,0.75,0.01,3,"Janela_Bola_2_Aro_Latao_Interno"],[0,3,0.0,4.1,1.488,0.78,0.78,0.02,3,"Janela_Bola_2_Aro_Latao_D780"],[0,3,0.0,4.1,1.543,0.71,0.71,0.09,3,"Janela_Bola_2_Luva_Latao_Vao"],[0,3,-2.3,4.1,1.543,0.69,0.69,0.008,15,"Janela_Bola_1_Vidro_Canelado_8mm_D690"],[0,3,-2.3,4.1,1.497,1.04,1.04,0.002,18,"Janela_Bola_1_Anel_Pintado_Pastel"],[0,3,-2.3,4.1,1.593,0.75,0.75,0.01,3,"Janela_Bola_1_Aro_Latao_Interno"],[0,3,-2.3,4.1,1.488,0.78,0.78,0.02,3,"Janela_Bola_1_Aro_Latao_D780"],[0,3,-2.3,4.1,1.543,0.71,0.71,0.09,3,"Janela_Bola_1_Luva_Latao_Vao"],[0,0,0.0,4.825,1.543,7.0,3.25,0.09,0,"Parede_Drywall_Fechamento_Mezanino_e90_h325"],[0,4,3.499,4.266,-0.314,0.002,0.07,0.07,17,"Disco"],[0,4,3.499,4.65,1.259,0.002,0.09,0.09,19,"Disco"],[0,4,3.499,3.488,-0.12,0.002,0.07,0.07,17,"Disco"],[0,4,3.499,4.016,-0.323,0.002,0.05,0.05,18,"Disco"],[0,4,3.499,4.231,1.194,0.002,0.05,0.05,20,"Disco"],[0,4,3.499,4.709,-1.859,0.002,0.05,0.05,19,"Disco"],[0,4,3.499,3.8,-1.71,0.002,0.07,0.07,18,"Disco"],[0,4,3.499,3.629,-0.333,0.002,0.09,0.09,16,"Disco"],[0,4,3.499,4.217,-1.674,0.002,0.05,0.05,20,"Disco"],[0,4,3.499,3.59,-3.249,0.002,0.05,0.05,16,"Disco"],[0,4,3.499,4.451,-0.086,0.002,0.07,0.07,16,"Disco"],[0,4,3.499,3.769,1.3,0.002,0.09,0.09,16,"Disco"],[0,4,3.499,4.241,-3.225,0.002,0.07,0.07,19,"Disco"],[0,4,3.499,3.758,-0.132,0.002,0.05,0.05,20,"Disco"],[0,4,3.499,4.511,-1.75,0.002,0.09,0.09,18,"Disco"],[0,4,-3.499,3.941,-0.369,0.002,0.05,0.05,18,"Disco"],[0,4,-3.499,4.513,-0.094,0.002,0.09,0.09,20,"Disco"],[0,4,-3.499,4.498,-1.807,0.002,0.05,0.05,18,"Disco"],[0,4,-3.499,4.288,1.255,0.002,0.07,0.07,18,"Disco"],[0,4,-3.499,4.052,1.347,0.002,0.07,0.07,16,"Disco"],[0,4,-3.499,4.058,-0.183,0.002,0.09,0.09,16,"Disco"],[0,4,-3.499,3.578,-0.112,0.002,0.07,0.07,16,"Disco"],[0,4,-3.499,4.451,-3.233,0.002,0.07,0.07,16,"Disco"],[0,4,-3.499,3.665,1.291,0.002,0.05,0.05,17,"Disco"],[0,4,-3.499,3.515,-0.354,0.002,0.09,0.09,16,"Disco"],[0,4,-3.499,3.836,-3.224,0.002,0.09,0.09,18,"Disco"],[0,4,-3.499,3.916,-1.725,0.002,0.07,0.07,17,"Disco"],[0,4,-3.499,3.691,-1.897,0.002,0.07,0.07,20,"Disco"],[0,4,-3.499,4.288,-0.221,0.002,0.09,0.09,18,"Disco"],[0,0,3.499,3.186,1.361,0.002,0.189,0.178,17,"Gomo_Dir_27"],[0,0,3.499,3.186,1.183,0.002,0.189,0.178,18,"Gomo_Dir_26"],[0,0,3.499,3.186,1.005,0.002,0.189,0.177,17,"Gomo_Dir_25"],[0,0,3.499,3.186,0.828,0.002,0.189,0.178,18,"Gomo_Dir_24"],[0,0,3.499,3.186,0.65,0.002,0.189,0.178,17,"Gomo_Dir_23"],[0,0,3.499,3.186,0.472,0.002,0.189,0.178,18,"Gomo_Dir_22"],[0,0,3.499,3.186,0.295,0.002,0.189,0.177,17,"Gomo_Dir_21"],[0,0,3.499,3.186,0.117,0.002,0.189,0.178,18,"Gomo_Dir_20"],[0,0,3.499,3.186,-0.061,0.002,0.189,0.178,17,"Gomo_Dir_19"],[0,0,3.499,3.186,-0.239,0.002,0.189,0.178,18,"Gomo_Dir_18"],[0,0,3.499,3.186,-0.417,0.002,0.189,0.178,17,"Gomo_Dir_17"],[0,0,3.499,3.186,-0.595,0.002,0.189,0.177,18,"Gomo_Dir_16"],[0,0,3.499,3.186,-0.772,0.002,0.189,0.178,17,"Gomo_Dir_15"],[0,0,3.499,3.186,-0.95,0.002,0.189,0.178,18,"Gomo_Dir_14"],[0,0,3.499,3.186,-1.128,0.002,0.189,0.178,17,"Gomo_Dir_13"],[0,0,3.499,3.186,-1.305,0.002,0.189,0.177,18,"Gomo_Dir_12"],[0,0,3.499,3.186,-1.483,0.002,0.189,0.178,17,"Gomo_Dir_11"],[0,0,3.499,3.186,-1.661,0.002,0.189,0.178,18,"Gomo_Dir_10"],[0,0,3.499,3.186,-1.839,0.002,0.189,0.178,17,"Gomo_Dir_9"],[0,0,3.499,3.186,-2.017,0.002,0.189,0.178,18,"Gomo_Dir_8"],[0,0,3.499,3.186,-2.194,0.002,0.189,0.177,17,"Gomo_Dir_7"],[0,0,3.499,3.186,-2.372,0.002,0.189,0.178,18,"Gomo_Dir_6"],[0,0,3.499,3.186,-2.55,0.002,0.189,0.178,17,"Gomo_Dir_5"],[0,0,3.499,3.186,-2.728,0.002,0.189,0.178,18,"Gomo_Dir_4"],[0,0,3.499,3.186,-2.905,0.002,0.189,0.177,17,"Gomo_Dir_3"],[0,0,3.499,3.186,-3.083,0.002,0.189,0.178,18,"Gomo_Dir_2"],[0,0,3.499,3.186,-3.261,0.002,0.189,0.178,17,"Gomo_Dir_1"],[0,0,-3.499,3.187,1.364,0.002,0.186,0.171,17,"Gomo_Esq_8"],[0,0,-3.499,3.187,1.194,0.002,0.186,0.171,18,"Gomo_Esq_7"],[0,0,-3.499,3.187,1.022,0.002,0.186,0.172,17,"Gomo_Esq_6"],[0,0,-3.499,3.187,0.851,0.002,0.186,0.171,18,"Gomo_Esq_5"],[0,0,-3.499,3.187,0.679,0.002,0.186,0.171,17,"Gomo_Esq_4"],[0,0,-3.499,3.187,0.508,0.002,0.186,0.172,18,"Gomo_Esq_3"],[0,0,-3.499,3.187,0.337,0.002,0.186,0.171,17,"Gomo_Esq_2"],[0,0,-3.499,3.187,0.166,0.002,0.186,0.171,18,"Gomo_Esq_1"],[0,0,-3.499,3.185,-0.57,0.002,0.19,0.179,17,"Gomo_Esq_16"],[0,0,-3.499,3.185,-0.749,0.002,0.19,0.18,18,"Gomo_Esq_15"],[0,0,-3.499,3.185,-0.929,0.002,0.19,0.179,17,"Gomo_Esq_14"],[0,0,-3.499,3.185,-1.108,0.002,0.19,0.18,18,"Gomo_Esq_13"],[0,0,-3.499,3.185,-1.288,0.002,0.19,0.179,17,"Gomo_Esq_12"],[0,0,-3.499,3.185,-1.466,0.002,0.19,0.179,18,"Gomo_Esq_11"],[0,0,-3.499,3.185,-1.646,0.002,0.19,0.18,17,"Gomo_Esq_10"],[0,0,-3.499,3.185,-1.825,0.002,0.19,0.179,18,"Gomo_Esq_9"],[0,0,-3.499,3.185,-2.005,0.002,0.19,0.179,17,"Gomo_Esq_8"],[0,0,-3.499,3.185,-2.184,0.002,0.19,0.18,18,"Gomo_Esq_7"],[0,0,-3.499,3.185,-2.364,0.002,0.19,0.179,17,"Gomo_Esq_6"],[0,0,-3.499,3.185,-2.542,0.002,0.19,0.179,18,"Gomo_Esq_5"],[0,0,-3.499,3.185,-2.722,0.002,0.19,0.18,17,"Gomo_Esq_4"],[0,0,-3.499,3.185,-2.901,0.002,0.19,0.179,18,"Gomo_Esq_3"],[0,0,-3.499,3.185,-3.081,0.002,0.19,0.18,17,"Gomo_Esq_2"],[0,0,-3.499,3.185,-3.26,0.002,0.19,0.179,18,"Gomo_Esq_1"],[0,0,0.0,4.943,-3.499,7.0,0.114,0.002,21,"Calda_Pintada_Parede_Frontal_Interna"],[0,0,3.499,4.941,-1.015,0.002,0.119,4.97,21,"Calda_Pintada_Parede_Dir"],[0,0,-3.499,4.939,-1.015,0.002,0.121,4.97,21,"Calda_Pintada_Parede_Esq"],[0,0,3.492,4.136,0.55,0.012,1.431,1.162,3,"Filete_Latao_Arco_3_D12"],[0,0,3.499,4.12,0.55,0.002,1.4,1.1,22,"Pintura_Arco_3_L1100_h1400"],[0,0,3.492,4.136,-1.0,0.012,1.431,1.162,3,"Filete_Latao_Arco_2_D12"],[0,0,3.499,4.12,-1.0,0.002,1.4,1.1,22,"Pintura_Arco_2_L1100_h1400"],[0,0,3.492,4.136,-2.55,0.012,1.431,1.162,3,"Filete_Latao_Arco_1_D12"],[0,0,3.499,4.12,-2.55,0.002,1.4,1.1,22,"Pintura_Arco_1_L1100_h1400"],[0,0,3.492,3.914,-1.0,0.008,0.007,0.222,3,"Line_Art_Latao_Waffle_60"],[0,0,3.492,3.76,-1.0,0.008,0.006,0.13,3,"Line_Art_Latao_Waffle_35"],[0,0,3.492,4.656,-1.0,0.011,0.088,0.088,3,"Line_Art_Latao_Cereja"],[0,0,3.492,4.439,-1.0,0.012,0.337,0.476,3,"Line_Art_Latao_Bola"],[0,5,3.492,3.845,-0.998,0.012,0.646,0.385,3,"Line_Art_Latao_Casquinha_Cone"],[0,0,3.49,4.27,0.55,0.014,0.506,0.506,3,"Moldura_Latao_Espelho_3"],[0,4,3.495,4.27,0.55,0.004,0.48,0.48,23,"Espelho_Redondo_D640_Arco_3"],[0,0,3.49,4.27,-2.55,0.014,0.506,0.506,3,"Moldura_Latao_Espelho_1"],[0,4,3.495,4.27,-2.55,0.004,0.48,0.48,23,"Espelho_Redondo_D640_Arco_1"],[0,0,3.438,3.295,-0.95,0.004,0.03,4.8,3,"Friso_Latao_Ledge"],[0,0,3.473,3.314,-0.95,0.015,0.008,4.76,2,"Fita_LED_Indireta_Ascendente"],[0,0,3.47,3.295,-0.95,0.06,0.03,4.8,24,"Sanca_Ledge_MDF_Laca_Baunilha_e30"],[0,0,-3.492,4.136,0.55,0.012,1.431,1.162,3,"Filete_Latao_Arco_3_D12"],[0,0,-3.499,4.12,0.55,0.002,1.4,1.1,25,"Pintura_Arco_3_L1100_h1400"],[0,0,-3.492,4.136,-1.0,0.012,1.431,1.162,3,"Filete_Latao_Arco_2_D12"],[0,0,-3.499,4.12,-1.0,0.002,1.4,1.1,25,"Pintura_Arco_2_L1100_h1400"],[0,0,-3.492,4.136,-2.55,0.012,1.431,1.162,3,"Filete_Latao_Arco_1_D12"],[0,0,-3.499,4.12,-2.55,0.002,1.4,1.1,25,"Pintura_Arco_1_L1100_h1400"],[0,0,-3.49,4.72,-0.796,0.016,0.192,0.085,3,"Line_Art_Latao_Mordida"],[0,0,-3.49,4.045,-1.0,0.012,0.989,0.402,3,"Line_Art_Latao_Picole_h1310"],[0,0,-3.49,4.27,0.55,0.014,0.506,0.506,3,"Moldura_Latao_Espelho_3"],[0,4,-3.495,4.27,0.55,0.004,0.48,0.48,23,"Espelho_Redondo_D640_Arco_3"],[0,0,-3.49,4.27,-2.55,0.014,0.506,0.506,3,"Moldura_Latao_Espelho_1"],[0,4,-3.495,4.27,-2.55,0.004,0.48,0.48,23,"Espelho_Redondo_D640_Arco_1"],[0,0,-3.438,3.295,-0.95,0.004,0.03,4.8,3,"Friso_Latao_Ledge"],[0,0,-3.473,3.314,-0.95,0.015,0.008,4.76,2,"Fita_LED_Indireta_Ascendente"],[0,0,-3.47,3.295,-0.95,0.06,0.03,4.8,24,"Sanca_Ledge_MDF_Laca_Baunilha_e30"],[1,0,2.55,0.44,-3.695,2.2,0.02,0.01,26,"Fita_LED_Rosa_Dir"],[1,0,-2.55,0.44,-3.695,2.2,0.02,0.01,26,"Fita_LED_Rosa_Esq"],[1,0,3.359,3.619,-4.272,0.012,0.114,0.116,27,"Letra_D_grau_2_Face_Oeste"],[1,0,3.359,3.537,-4.046,0.012,0.268,0.272,27,"Letra_D_grau_1_Face_Oeste"],[1,0,3.441,3.619,-3.968,0.012,0.114,0.116,27,"Letra_D_grau_2_Face_Leste"],[1,0,3.441,3.537,-4.194,0.012,0.268,0.272,27,"Letra_D_grau_1_Face_Leste"],[1,4,3.4,3.54,-4.12,0.028,0.752,0.752,3,"Aro_Latao_Tubo_D28"],[1,4,3.4,3.54,-4.12,0.07,0.72,0.72,28,"Disco_ACM_Rosa_D720_e70"],[1,0,3.4,3.93,-4.32,0.01,0.06,0.016,3,"Pendural_Latao"],[1,0,3.4,3.93,-3.92,0.01,0.06,0.016,3,"Pendural_Latao"],[1,3,3.4,3.98,-4.105,0.04,0.04,0.79,3,"Braco_Latao_Tubo_40x40"],[1,0,3.4,3.98,-3.705,0.15,0.15,0.01,3,"Chapa_Fixacao_Latao_150x150"],[1,0,3.445,6.01,-3.706,0.056,0.051,0.012,29,"Confeito"],[1,0,-3.501,6.356,-3.706,0.023,0.061,0.012,30,"Confeito"],[1,0,-2.059,6.322,-3.706,0.059,0.048,0.012,31,"Confeito"],[1,0,2.125,4.952,-3.706,0.02,0.061,0.012,31,"Confeito"],[1,0,1.479,4.79,-3.706,0.048,0.058,0.012,30,"Confeito"],[1,0,3.521,5.577,-3.706,0.061,0.038,0.012,31,"Confeito"],[1,0,-2.173,4.878,-3.706,0.061,0.039,0.012,32,"Confeito"],[1,0,1.567,4.837,-3.706,0.037,0.062,0.012,29,"Confeito"],[1,0,-2.114,4.886,-3.706,0.039,0.061,0.012,31,"Confeito"],[1,0,-0.088,4.948,-3.706,0.03,0.062,0.012,29,"Confeito"],[1,0,-1.405,4.882,-3.706,0.039,0.062,0.012,29,"Confeito"],[1,0,-1.394,4.829,-3.706,0.023,0.061,0.012,32,"Confeito"],[1,0,-3.431,5.415,-3.706,0.061,0.04,0.012,33,"Confeito"],[1,0,-1.144,4.856,-3.706,0.05,0.057,0.012,31,"Confeito"],[1,0,-3.554,5.208,-3.706,0.04,0.061,0.012,29,"Confeito"],[1,0,0.145,4.891,-3.706,0.036,0.061,0.012,29,"Confeito"],[1,0,-3.563,6.266,-3.706,0.061,0.042,0.012,30,"Confeito"],[1,0,3.348,5.053,-3.706,0.021,0.061,0.012,29,"Confeito"],[1,0,2.999,6.231,-3.706,0.062,0.033,0.012,30,"Confeito"],[1,0,3.255,6.173,-3.706,0.061,0.041,0.012,33,"Confeito"],[1,0,-3.265,5.062,-3.706,0.047,0.058,0.012,29,"Confeito"],[1,0,3.462,6.29,-3.706,0.062,0.024,0.012,31,"Confeito"],[1,0,-0.611,4.943,-3.706,0.06,0.044,0.012,33,"Confeito"],[1,0,1.805,4.929,-3.706,0.048,0.059,0.012,31,"Confeito"],[1,0,-0.959,4.942,-3.706,0.033,0.062,0.012,31,"Confeito"],[1,0,3.054,6.338,-3.706,0.062,0.027,0.012,29,"Confeito"],[1,0,-2.162,5.96,-3.706,0.023,0.062,0.012,30,"Confeito"],[1,0,-2.083,6.154,-3.706,0.055,0.053,0.012,30,"Confeito"],[1,0,3.51,6.257,-3.706,0.037,0.062,0.012,31,"Confeito"],[1,0,2.186,6.319,-3.706,0.037,0.061,0.012,30,"Confeito"],[1,0,2.089,6.346,-3.706,0.062,0.039,0.012,29,"Confeito"],[1,0,-0.606,4.923,-3.706,0.042,0.061,0.012,29,"Confeito"],[1,0,-2.083,5.253,-3.706,0.057,0.049,0.012,30,"Confeito"],[1,0,-1.757,4.793,-3.706,0.062,0.028,0.012,29,"Confeito"],[1,0,-2.443,4.904,-3.706,0.062,0.037,0.012,32,"Confeito"],[1,0,-2.66,4.862,-3.706,0.06,0.016,0.012,31,"Confeito"],[1,0,-2.203,5.045,-3.706,0.022,0.061,0.012,29,"Confeito"],[1,0,-1.601,4.914,-3.706,0.062,0.034,0.012,30,"Confeito"],[1,0,-2.084,5.924,-3.706,0.062,0.034,0.012,33,"Confeito"],[1,0,3.446,5.325,-3.706,0.058,0.049,0.012,33,"Confeito"],[1,0,-3.363,6.24,-3.706,0.044,0.06,0.012,31,"Confeito"],[1,0,3.207,6.386,-3.706,0.062,0.037,0.012,29,"Confeito"],[1,0,-1.879,4.858,-3.706,0.062,0.026,0.012,30,"Confeito"],[1,0,2.921,6.301,-3.706,0.061,0.022,0.012,30,"Confeito"],[1,0,2.743,6.28,-3.706,0.048,0.058,0.012,32,"Confeito"],[1,0,-3.284,6.377,-3.706,0.042,0.06,0.012,30,"Confeito"],[1,0,-3.017,6.42,-3.706,0.062,0.035,0.012,30,"Confeito"],[1,0,-0.816,4.878,-3.706,0.06,0.019,0.012,32,"Confeito"],[1,0,0.787,4.936,-3.706,0.021,0.061,0.012,31,"Confeito"],[1,0,-2.145,6.29,-3.706,0.046,0.059,0.012,33,"Confeito"],[1,0,3.437,6.295,-3.706,0.058,0.048,0.012,30,"Confeito"],[1,0,-3.347,6.008,-3.706,0.062,0.028,0.012,33,"Confeito"],[1,0,2.886,6.256,-3.706,0.062,0.031,0.012,32,"Confeito"],[1,0,2.99,4.907,-3.706,0.054,0.053,0.012,33,"Confeito"],[1,0,2.396,6.395,-3.706,0.063,0.03,0.012,33,"Confeito"],[1,0,1.141,4.941,-3.706,0.055,0.053,0.012,32,"Confeito"],[1,0,-0.572,4.915,-3.706,0.061,0.019,0.012,31,"Confeito"],[1,0,3.429,6.167,-3.706,0.05,0.057,0.012,31,"Confeito"],[1,0,3.246,6.28,-3.706,0.032,0.062,0.012,32,"Confeito"],[1,0,0.59,4.848,-3.706,0.055,0.052,0.012,30,"Confeito"],[1,0,2.22,6.011,-3.706,0.061,0.041,0.012,30,"Confeito"],[1,0,-2.058,5.755,-3.706,0.023,0.062,0.012,29,"Confeito"],[1,0,2.209,6.378,-3.706,0.048,0.057,0.012,30,"Confeito"],[1,0,2.607,6.346,-3.706,0.034,0.062,0.012,33,"Confeito"],[1,0,2.67,6.259,-3.706,0.043,0.06,0.012,29,"Confeito"],[1,0,2.068,4.89,-3.706,0.026,0.062,0.012,33,"Confeito"],[1,0,-3.262,6.059,-3.706,0.046,0.059,0.012,29,"Confeito"],[1,0,1.721,4.781,-3.706,0.062,0.032,0.012,29,"Confeito"],[1,0,2.146,4.891,-3.706,0.047,0.059,0.012,31,"Confeito"],[1,0,-3.369,5.984,-3.706,0.041,0.061,0.012,30,"Confeito"],[1,0,-0.131,4.825,-3.706,0.059,0.046,0.012,31,"Confeito"],[1,0,1.816,4.931,-3.706,0.061,0.019,0.012,32,"Confeito"],[1,0,-1.05,4.838,-3.706,0.057,0.05,0.012,29,"Confeito"],[1,0,-2.663,6.293,-3.706,0.053,0.055,0.012,30,"Confeito"],[1,0,3.36,6.278,-3.706,0.024,0.062,0.012,30,"Confeito"],[1,0,-3.43,5.269,-3.706,0.048,0.058,0.012,32,"Confeito"],[1,0,-2.413,4.803,-3.706,0.061,0.041,0.012,33,"Confeito"],[1,0,-1.03,4.861,-3.706,0.062,0.038,0.012,32,"Confeito"],[1,0,2.394,4.942,-3.706,0.062,0.026,0.012,32,"Confeito"],[1,0,2.269,4.96,-3.706,0.061,0.037,0.012,33,"Confeito"],[1,0,-1.147,4.881,-3.706,0.035,0.062,0.012,29,"Confeito"],[1,0,3.329,5.886,-3.706,0.027,0.061,0.012,31,"Confeito"],[1,0,3.092,4.843,-3.706,0.062,0.025,0.012,30,"Confeito"],[1,0,-3.529,5.386,-3.706,0.062,0.035,0.012,29,"Confeito"],[1,0,3.484,6.271,-3.706,0.056,0.05,0.012,33,"Confeito"],[1,0,3.151,6.079,-3.706,0.046,0.059,0.012,29,"Confeito"],[1,0,3.465,5.112,-3.706,0.041,0.061,0.012,33,"Confeito"],[1,0,-3.494,5.494,-3.706,0.059,0.047,0.012,31,"Confeito"],[1,0,1.283,4.842,-3.706,0.06,0.044,0.012,32,"Confeito"],[1,0,-3.545,5.678,-3.706,0.062,0.025,0.012,31,"Confeito"],[1,0,2.789,5.8,-3.861,0.436,0.361,0.012,29,"Granulado_Cobertura"],[1,0,2.595,4.963,-3.775,0.17,0.316,0.04,34,"Palito_Madeira_e40"],[1,0,2.748,5.755,-3.845,0.582,0.489,0.02,35,"Cobertura_Escorrendo_e20"],[1,0,2.704,5.534,-3.775,0.67,0.932,0.12,36,"Corpo_Picole_e120"],[1,0,-2.752,5.804,-3.861,0.537,0.409,0.012,30,"Granulado_Cobertura"],[1,0,-2.595,4.963,-3.775,0.17,0.316,0.04,34,"Palito_Madeira_e40"],[1,0,-2.748,5.732,-3.845,0.582,0.535,0.02,37,"Cobertura_Escorrendo_e20"],[1,0,-2.704,5.534,-3.775,0.67,0.932,0.12,38,"Corpo_Picole_e120"],[1,0,1.737,1.849,-3.715,0.07,2.798,0.016,39,"Neon_Arco_Nicho_Casquinha_Menta"],[1,0,3.063,1.849,-3.715,0.07,2.798,0.016,39,"Neon_Arco_Nicho_Casquinha_Menta"],[1,0,2.4,3.213,-3.715,1.256,0.07,0.016,39,"Neon_Arco_Nicho_Casquinha_Menta"],[1,0,-1.471,2.299,-3.715,0.154,3.698,0.016,40,"Neon_Arco_Portal_Rosa"],[1,0,1.461,2.299,-3.715,0.154,3.698,0.016,40,"Neon_Arco_Portal_Rosa"],[1,0,-0.005,4.071,-3.715,2.777,0.154,0.016,40,"Neon_Arco_Portal_Rosa"],[1,0,-3.341,1.924,-3.715,0.094,1.948,0.016,39,"Neon_Arco_Vitrine_Menta"],[1,0,-1.549,1.924,-3.715,0.094,1.948,0.016,39,"Neon_Arco_Vitrine_Menta"],[1,0,-2.445,2.851,-3.715,1.697,0.094,0.016,39,"Neon_Arco_Vitrine_Menta"],[1,1,1.548,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.548,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.376,5.08,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,1.376,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.204,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.204,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.032,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.032,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.86,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.86,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.688,5.08,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,0.688,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.516,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.516,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.344,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.344,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.172,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.172,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.001,5.08,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,0.001,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.171,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.171,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.343,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.343,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.515,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.515,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.687,5.08,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,-0.687,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.859,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.859,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.031,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.031,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.203,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.203,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.375,5.08,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,-1.375,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.547,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.547,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.719,5.08,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.719,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.87,5.15,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.87,5.15,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.92,5.31,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,-1.92,5.31,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.92,5.482,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.92,5.482,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.92,5.654,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.92,5.654,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.92,5.825,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.92,5.825,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.92,5.997,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,-1.92,5.997,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.92,6.169,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.92,6.169,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.871,6.329,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.871,6.329,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.72,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.72,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.548,6.4,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,-1.548,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.376,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.376,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.204,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.204,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-1.032,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-1.032,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.86,6.4,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,-0.86,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.688,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.688,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.516,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.516,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.344,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.344,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.172,6.4,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,-0.172,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,-0.001,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,-0.001,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.171,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.171,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.343,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.343,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.515,6.4,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,0.515,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.687,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.687,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,0.859,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,0.859,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.031,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.031,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.203,6.4,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,1.203,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.375,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.375,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.547,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.547,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.719,6.4,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.719,6.4,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.87,6.33,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,1.87,6.33,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.92,6.17,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.92,6.17,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.92,5.998,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.92,5.998,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.92,5.826,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.92,5.826,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.92,5.655,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,1.92,5.655,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.92,5.483,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.92,5.483,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.92,5.311,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.92,5.311,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.871,5.151,-3.778,0.064,0.064,0.064,41,"Lampada_Globo_D64"],[1,2,1.871,5.151,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,1,1.72,5.08,-3.778,0.064,0.064,0.064,42,"Lampada_Globo_D64"],[1,2,1.72,5.08,-3.732,0.036,0.036,0.035,3,"Soquete_Latao"],[1,0,-1.895,5.74,-3.715,0.067,1.336,0.016,3,"Trilho_Tubo_Latao_D16"],[1,0,1.895,5.74,-3.715,0.067,1.336,0.016,3,"Trilho_Tubo_Latao_D16"],[1,0,0.0,6.375,-3.715,3.722,0.067,0.016,3,"Trilho_Tubo_Latao_D16"],[1,0,0.983,5.345,-3.737,0.134,0.15,0.025,27,"Letra_PERFUMARIA_10"],[1,0,0.793,5.345,-3.737,0.021,0.15,0.025,27,"Letra_PERFUMARIA_9"],[1,0,0.614,5.345,-3.737,0.104,0.15,0.025,27,"Letra_PERFUMARIA_8"],[1,0,0.374,5.345,-3.737,0.134,0.15,0.025,27,"Letra_PERFUMARIA_7"],[1,0,0.119,5.345,-3.737,0.153,0.15,0.025,27,"Letra_PERFUMARIA_6"],[1,0,-0.136,5.343,-3.737,0.115,0.153,0.025,27,"Letra_PERFUMARIA_5"],[1,0,-0.353,5.345,-3.737,0.093,0.15,0.025,27,"Letra_PERFUMARIA_4"],[1,0,-0.568,5.345,-3.737,0.104,0.15,0.025,27,"Letra_PERFUMARIA_3"],[1,0,-0.785,5.345,-3.737,0.095,0.15,0.025,27,"Letra_PERFUMARIA_2"],[1,0,-0.998,5.345,-3.737,0.104,0.15,0.025,27,"Letra_PERFUMARIA_1"],[1,0,-0.991,5.876,-3.703,0.47,0.47,0.006,43,"Halo_o"],[1,1,-1.063,5.971,-4.078,0.064,0.064,0.064,44,"Bola_Brilho_Reflexo"],[1,1,-0.991,5.876,-3.92,0.41,0.41,0.41,45,"Letra_o_Bola_de_Sorvete_3D_D410_Fibra_Laca_Perolada"],[1,0,1.478,5.876,-3.703,0.401,0.43,0.006,43,"Halo_e3"],[1,0,1.163,5.976,-3.703,0.208,0.613,0.006,43,"Halo_l"],[1,0,0.843,5.876,-3.703,0.4,0.43,0.006,43,"Halo_e2"],[1,0,0.41,5.793,-3.703,0.463,0.595,0.006,43,"Halo_p"],[1,0,-0.182,5.876,-3.703,0.401,0.43,0.006,43,"Halo_e"],[1,0,-0.573,5.876,-3.703,0.396,0.43,0.006,43,"Halo_c"],[1,0,-1.443,5.973,-3.703,0.458,0.623,0.006,43,"Halo_d"],[1,0,1.478,5.876,-3.78,0.345,0.37,0.08,27,"Letra_e3"],[1,0,1.163,5.976,-3.78,0.188,0.553,0.08,27,"Letra_l"],[1,0,0.843,5.876,-3.78,0.344,0.37,0.08,27,"Letra_e2"],[1,0,0.41,5.793,-3.78,0.416,0.535,0.08,27,"Letra_p"],[1,0,-0.182,5.876,-3.78,0.345,0.37,0.08,27,"Letra_e"],[1,0,-0.573,5.876,-3.78,0.34,0.37,0.08,27,"Letra_c"],[1,0,-1.443,5.973,-3.78,0.414,0.563,0.08,27,"Letra_d"],[2,0,1.358,2.78,2.299,0.13,0.28,0.13,35,"Gota"],[2,0,2.603,2.78,3.396,0.13,0.28,0.13,35,"Gota"],[2,0,3.256,2.78,2.39,0.13,0.28,0.13,35,"Gota"],[2,1,3.163,2.86,3.276,0.09,0.12,0.09,35,"Gota"],[2,1,1.079,2.86,3.202,0.09,0.12,0.09,35,"Gota"],[2,1,2.096,2.86,3.272,0.09,0.12,0.09,35,"Gota"],[2,0,2.865,2.78,3.082,0.13,0.28,0.13,35,"Gota"],[2,1,1.495,2.86,2.785,0.09,0.12,0.09,35,"Gota"],[2,1,1.366,2.86,1.967,0.09,0.12,0.09,35,"Gota"],[2,0,0.913,2.78,1.98,0.13,0.28,0.13,35,"Gota"],[2,0,3.162,2.78,2.797,0.13,0.28,0.13,35,"Gota"],[2,1,2.758,2.86,2.028,0.09,0.12,0.09,35,"Gota"],[2,0,3.087,2.78,1.812,0.13,0.28,0.13,35,"Gota"],[2,1,2.624,2.86,2.541,0.09,0.12,0.09,35,"Gota"],[2,1,1.744,2.86,2.57,0.09,0.12,0.09,35,"Gota"],[2,0,2.535,2.78,3.045,0.13,0.28,0.13,35,"Gota"],[2,0,2.391,2.78,2.013,0.13,0.28,0.13,35,"Gota"],[2,1,1.124,2.86,2.535,0.09,0.12,0.09,35,"Gota"],[2,0,0.926,2.78,2.874,0.13,0.28,0.13,35,"Gota"],[2,1,1.698,2.86,3.207,0.09,0.12,0.09,35,"Gota"],[2,1,2.208,2.86,2.381,0.09,0.12,0.09,35,"Gota"],[2,0,2.005,2.78,2.92,0.13,0.28,0.13,35,"Gota"],[2,0,2.08,2.935,2.5,2.84,0.03,2.0,35,"Teto_Calda_Placa_Selfie_e30"],[2,0,0.0,4.891,1.48,7.0,0.298,0.02,35,"Teto_Calda_Friso_Borda_y497"],[2,2,0.426,4.6,-0.187,0.13,0.28,0.13,35,"Gota_Colar"],[2,2,0.301,4.6,-0.355,0.13,0.28,0.13,35,"Gota_Colar"],[2,2,0.148,4.49,-0.441,0.17,0.5,0.17,35,"Gota_Colar"],[2,1,-0.076,4.68,-0.459,0.09,0.12,0.09,35,"Gota_Colar"],[2,2,-0.272,4.6,-0.377,0.13,0.28,0.13,35,"Gota_Colar"],[2,1,-0.413,4.68,-0.213,0.09,0.12,0.09,35,"Gota_Colar"],[2,2,-0.463,4.49,-0.038,0.17,0.5,0.17,35,"Gota_Colar"],[2,2,-0.43,4.6,0.177,0.13,0.28,0.13,35,"Gota_Colar"],[2,2,-0.29,4.6,0.363,0.13,0.28,0.13,35,"Gota_Colar"],[2,1,-0.112,4.68,0.451,0.09,0.12,0.09,35,"Gota_Colar"],[2,2,0.09,4.6,0.456,0.13,0.28,0.13,35,"Gota_Colar"],[2,1,0.288,4.68,0.365,0.09,0.12,0.09,35,"Gota_Colar"],[2,2,0.412,4.6,0.215,0.13,0.28,0.13,35,"Gota_Colar"],[2,2,0.465,4.6,0.013,0.13,0.28,0.13,35,"Gota_Colar"],[2,2,0.0,4.85,0.0,0.96,0.3,0.96,35,"Colar_Calda_D96"],[2,0,1.255,4.75,-1.625,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,-0.63,4.75,1.321,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,1.708,4.94,-1.779,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-0.774,4.86,-3.188,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,0.395,4.75,-0.63,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,-1.677,4.86,-2.882,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-0.915,4.86,0.576,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,1.754,4.94,-1.315,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,3.248,4.94,-0.008,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,0.303,4.94,-1.702,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,1.381,4.94,-1.111,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,1.836,4.94,-0.467,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,3.283,4.86,0.689,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,0.926,4.86,-3.276,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,1.08,4.75,-2.788,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,2.338,4.94,1.349,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,-2.568,4.94,-2.12,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,0.39,4.86,1.217,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-2.623,4.75,-3.058,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,-2.255,4.75,-2.532,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,-2.048,4.94,-0.031,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.66,4.75,-0.551,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,-1.366,4.86,-1.713,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,1.494,4.86,0.561,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,0.714,4.86,-1.431,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,3.184,4.86,-0.498,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-3.251,4.86,0.922,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,3.336,4.94,-1.491,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.243,4.86,-1.679,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,-1.228,4.94,-1.143,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,-3.289,4.94,-1.974,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-0.243,4.86,-2.574,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-0.117,4.86,-3.303,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,2.323,4.86,-0.214,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-1.992,4.86,0.599,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,3.05,4.86,-2.021,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,1.352,4.86,-0.377,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,0.457,4.75,0.706,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,1.177,4.94,0.254,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,3.235,4.94,-2.894,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,1.078,4.86,-2.255,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,1.585,4.94,1.274,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.194,4.86,-0.934,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-0.693,4.86,-1.526,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,2.328,4.75,-2.646,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,-2.624,4.75,0.529,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,-2.985,4.94,-1.683,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-1.576,4.75,-0.059,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,-0.749,4.94,0.061,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,-1.364,4.94,1.113,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,3.255,4.94,-0.956,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,0.806,4.75,-0.485,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,-1.247,4.94,-3.104,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.911,4.86,1.238,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-3.101,4.75,0.075,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,-1.934,4.94,-3.218,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.113,4.75,-2.193,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,-0.601,4.75,0.86,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,-1.533,4.94,-0.787,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-0.099,4.86,1.053,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,-3.192,4.75,-2.562,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,0.926,4.94,-0.972,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,-1.805,4.94,1.168,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.836,4.86,-1.354,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,1.371,4.75,-3.109,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,1.846,4.86,-0.002,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,0.584,4.94,-2.407,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.206,4.86,0.352,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,-3.027,4.94,-3.226,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-0.011,4.75,-0.8,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,-2.708,4.86,-1.245,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,2.57,4.86,0.828,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,-0.692,4.94,-2.312,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,-2.672,4.94,0.075,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,0.845,4.94,1.29,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,-2.119,4.94,-0.47,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-0.882,4.75,-0.705,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,-1.942,4.94,-2.066,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,2.369,4.75,-3.268,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,1,2.732,4.94,-2.872,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,1,-0.587,4.94,-1.114,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-2.236,4.86,-1.586,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,1,-2.82,4.94,1.092,0.09,0.12,0.09,35,"Gota_Calda_P_L120"],[2,0,-1.194,4.75,-2.535,0.17,0.5,0.17,35,"Gota_Calda_G_L500"],[2,0,2.88,4.86,0.379,0.13,0.28,0.13,35,"Gota_Calda_M_L280"],[2,0,0.0,5.02,0.895,0.64,0.04,1.15,35,"Placa_4"],[2,0,0.0,5.02,-1.91,0.64,0.04,3.18,35,"Placa_3"],[2,0,1.91,5.02,-1.015,3.18,0.04,4.97,35,"Placa_2"],[2,0,-1.91,5.02,-1.015,3.18,0.04,4.97,35,"Placa_1"],[2,0,0.0,4.434,-3.735,7.3,0.532,0.02,46,"Calda_Testeira_Fachada_Externa"],[2,0,-0.05,2.966,1.482,1.4,0.509,0.025,35,"Calda_Borda_Mezanino_Laje_C_y500"],[2,0,2.075,2.928,1.482,2.85,0.584,0.025,35,"Calda_Borda_Mezanino_Laje_y500_B"],[2,0,-2.125,2.935,1.482,2.75,0.57,0.025,35,"Calda_Borda_Mezanino_Laje_y500"],[7,1,2.527,2.555,3.3,0.461,0.216,0.464,143,"Arranjo de hortênsias"],[7,1,2.527,2.548,3.3,0.419,0.216,0.423,144,"Folhagem"],[7,2,2.527,2.512,3.301,0.095,0.238,0.095,145,"Hastes"],[7,1,2.05,2.827,3.3,0.358,0.216,0.342,143,"Arranjo de hortênsias"],[7,1,2.049,2.82,3.301,0.328,0.216,0.311,144,"Folhagem"],[7,2,2.05,2.784,3.301,0.071,0.238,0.071,145,"Hastes"],[7,1,1.572,2.555,3.3,0.465,0.216,0.464,143,"Arranjo de hortênsias"],[7,1,1.572,2.548,3.301,0.424,0.216,0.423,144,"Folhagem"],[7,2,1.573,2.512,3.301,0.096,0.238,0.096,145,"Hastes"],[7,2,3.073,0.317,-2.934,0.356,0.634,0.356,142,"Vaso de porcelana"],[7,2,3.082,0.203,1.316,0.228,0.406,0.229,142,"Vaso de porcelana"],[7,2,1.78,0.941,-4.05,1.026,0.615,1.012,142,"Vaso de porcelana"],[7,2,1.787,0.417,-4.061,0.499,0.834,0.499,142,"Vaso de porcelana"],[7,2,-1.78,0.941,-4.05,0.726,0.615,0.766,142,"Vaso de porcelana"],[7,2,-1.786,0.417,-4.061,0.366,0.834,0.366,142,"Vaso de porcelana"],[6,2,-2.52,1.105,1.783,0.04,0.13,0.04,51,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,1.7,0.04,0.13,0.04,52,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,1.617,0.04,0.13,0.04,53,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,0.883,0.04,0.13,0.04,54,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,0.8,0.04,0.13,0.04,55,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,0.717,0.04,0.13,0.04,56,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,-0.217,0.04,0.13,0.04,51,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,-0.3,0.04,0.13,0.04,52,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.52,1.105,-0.383,0.04,0.13,0.04,53,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.35,0.865,-1.617,0.04,0.13,0.04,54,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.35,0.865,-1.7,0.04,0.13,0.04,55,"Frasco_Padrao_DocePele_50ml"],[6,2,-2.35,0.865,-1.783,0.04,0.13,0.04,56,"Frasco_Padrao_DocePele_50ml"],[6,2,1.25,0.565,1.883,0.04,0.13,0.039,51,"Frasco_Padrao_DocePele_50ml"],[6,2,1.25,0.565,1.8,0.04,0.13,0.04,52,"Frasco_Padrao_DocePele_50ml"],[6,2,1.25,0.565,1.716,0.04,0.13,0.039,53,"Frasco_Padrao_DocePele_50ml"],[6,2,0.0,1.032,-0.66,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[6,2,-0.66,1.032,0.0,0.05,0.165,0.05,55,"Frasco_Padrao_DocePele_100ml"],[6,2,0.0,1.032,0.66,0.05,0.165,0.05,56,"Frasco_Padrao_DocePele_100ml"],[6,2,0.66,1.032,0.0,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[7,2,2.12,0.271,2.68,0.348,0.541,0.348,57,"Pufe"],[7,2,2.45,0.225,2.08,0.676,0.45,0.662,58,"Pufe"],[7,2,1.74,0.225,2.16,0.634,0.45,0.598,58,"Pufe"],[7,2,0.787,0.42,-0.786,0.651,0.838,0.652,59,"Banqueta de veludo"],[7,2,0.913,0.4,-0.912,0.341,0.789,0.342,3,"Banqueta de veludo"],[7,2,0.0,0.42,-1.111,0.43,0.838,0.491,59,"Banqueta de veludo"],[7,2,0.001,0.4,-1.291,0.355,0.789,0.128,3,"Banqueta de veludo"],[7,2,-0.786,0.42,-0.787,0.652,0.838,0.651,59,"Banqueta de veludo"],[7,2,-0.912,0.4,-0.913,0.342,0.789,0.341,3,"Banqueta de veludo"],[7,2,-1.111,0.42,0.0,0.491,0.838,0.43,59,"Banqueta de veludo"],[7,2,-1.291,0.4,-0.001,0.128,0.789,0.355,3,"Banqueta de veludo"],[7,2,-0.787,0.42,0.786,0.651,0.838,0.652,59,"Banqueta de veludo"],[7,2,-0.913,0.4,0.912,0.341,0.789,0.342,3,"Banqueta de veludo"],[7,2,0.0,0.42,1.112,0.43,0.838,0.491,59,"Banqueta de veludo"],[7,2,-0.001,0.4,1.291,0.355,0.789,0.128,3,"Banqueta de veludo"],[7,2,0.786,0.42,0.787,0.652,0.838,0.651,59,"Banqueta de veludo"],[7,2,0.912,0.4,0.913,0.342,0.789,0.341,3,"Banqueta de veludo"],[7,2,1.112,0.42,0.0,0.491,0.838,0.43,59,"Banqueta de veludo"],[7,2,1.291,0.4,0.001,0.128,0.789,0.355,3,"Banqueta de veludo"],[7,0,2.95,2.069,3.38,0.156,0.238,0.198,60,"Harmony Globe Sconce"],[7,0,1.375,2.069,3.38,0.156,0.238,0.198,60,"Harmony Globe Sconce"],[7,0,3.0,2.169,0.275,0.198,0.238,0.156,60,"Harmony Globe Sconce"],[7,0,3.0,2.169,-0.5,0.198,0.238,0.156,60,"Harmony Globe Sconce"],[7,0,3.0,2.169,-1.275,0.198,0.238,0.156,60,"Harmony Globe Sconce"],[7,2,-2.35,4.985,1.15,0.1,0.03,0.1,3,"Canopla_Latao_D10"],[7,0,-2.35,3.81,1.15,0.008,2.32,0.008,3,"Cabo_Latao"],[7,2,-2.35,2.345,1.15,0.212,0.02,0.212,3,"Aro_Latao"],[7,5,-2.35,2.5,1.15,0.2,0.3,0.2,61,"Cupula_Casquinha_Waffle_h30"],[7,1,-2.35,2.31,1.15,0.22,0.216,0.22,62,"Globo_Opalina_Bola_de_Sorvete_D22"],[7,2,-2.35,4.985,0.3,0.1,0.03,0.1,3,"Canopla_Latao_D10"],[7,0,-2.35,3.81,0.3,0.008,2.32,0.008,3,"Cabo_Latao"],[7,2,-2.35,2.345,0.3,0.212,0.02,0.212,3,"Aro_Latao"],[7,5,-2.35,2.5,0.3,0.2,0.3,0.2,61,"Cupula_Casquinha_Waffle_h30"],[7,1,-2.35,2.31,0.3,0.22,0.216,0.22,63,"Globo_Opalina_Bola_de_Sorvete_D22"],[7,2,-2.35,4.985,-0.55,0.1,0.03,0.1,3,"Canopla_Latao_D10"],[7,0,-2.35,3.81,-0.55,0.008,2.32,0.008,3,"Cabo_Latao"],[7,2,-2.35,2.345,-0.55,0.212,0.02,0.212,3,"Aro_Latao"],[7,5,-2.35,2.5,-0.55,0.2,0.3,0.2,61,"Cupula_Casquinha_Waffle_h30"],[7,1,-2.35,2.31,-0.55,0.22,0.216,0.22,64,"Globo_Opalina_Bola_de_Sorvete_D22"],[7,2,-2.35,4.985,-1.4,0.1,0.03,0.1,3,"Canopla_Latao_D10"],[7,0,-2.35,3.81,-1.4,0.008,2.32,0.008,3,"Cabo_Latao"],[7,2,-2.35,2.345,-1.4,0.212,0.02,0.212,3,"Aro_Latao"],[7,5,-2.35,2.5,-1.4,0.2,0.3,0.2,61,"Cupula_Casquinha_Waffle_h30"],[7,1,-2.35,2.31,-1.4,0.22,0.216,0.22,62,"Globo_Opalina_Bola_de_Sorvete_D22"],[5,0,2.0,6.397,2.51,2.18,0.005,0.05,2,"Difusor_LED_2"],[5,0,2.0,6.425,2.51,2.2,0.05,0.06,65,"Perfil_LED_Sobrepor_2"],[5,0,-2.1,6.397,2.51,1.98,0.005,0.05,2,"Difusor_LED_1"],[5,0,-2.1,6.425,2.51,2.0,0.05,0.06,65,"Perfil_LED_Sobrepor_1"],[5,0,2.4,5.785,3.28,0.8,0.03,0.01,66,"Aleta_Saida_Ar_2"],[5,0,2.4,5.9,3.39,0.9,0.3,0.22,65,"Evaporadora_Split_2_90x22x30"],[5,0,-2.1,5.785,3.28,0.8,0.03,0.01,66,"Aleta_Saida_Ar_1"],[5,0,-2.1,5.9,3.39,0.9,0.3,0.22,65,"Evaporadora_Split_1_90x22x30"],[5,0,2.02,3.591,2.47,0.606,0.781,0.554,4,"Cadeira_Copa_Padrao_3DW"],[5,0,2.16,4.26,3.22,0.56,0.32,0.522,67,"Microondas_3DW"],[5,0,2.53,4.21,3.35,0.1,0.22,0.1,68,"Chaleira_Eletrica_Rosa"],[5,0,2.65,4.747,3.17,1.56,0.005,0.02,2,"Fita_LED_Sob_Aereo"],[5,0,2.65,5.05,3.325,1.6,0.6,0.35,68,"Armario_Aereo_MDF_Laca_Rosa_160x35x60"],[5,0,2.65,4.4,3.492,1.6,0.6,0.015,69,"Revestimento_Parede_Copa_Metro_Menta"],[5,0,2.8,4.317,3.331,0.024,0.395,0.22,3,"Torneira_Gourmet_Latao"],[5,2,2.8,4.11,3.225,0.4,0.02,0.35,70,"Cuba_Inox_Sobrepor_40x35"],[5,0,2.65,4.08,3.19,1.64,0.04,0.62,71,"Tampo_Quartzo_Copa_160x60_e40"],[5,0,3.1,3.91,2.88,0.02,0.18,0.01,3,"Puxador_Latao_Gab_4"],[5,0,3.25,3.67,2.893,0.38,0.74,0.015,4,"Porta_Gabinete_4"],[5,0,3.01,3.91,2.88,0.02,0.18,0.01,3,"Puxador_Latao_Gab_3"],[5,0,2.855,3.67,2.893,0.39,0.74,0.015,4,"Porta_Gabinete_3"],[5,0,2.3,3.91,2.88,0.02,0.18,0.01,3,"Puxador_Latao_Gab_2"],[5,0,2.455,3.67,2.893,0.39,0.74,0.015,4,"Porta_Gabinete_2"],[5,0,2.21,3.91,2.88,0.02,0.18,0.01,3,"Puxador_Latao_Gab_1"],[5,0,2.055,3.67,2.893,0.39,0.74,0.015,4,"Porta_Gabinete_1"],[5,0,2.65,3.63,3.2,1.6,0.86,0.6,4,"Bancada_Pia_Gabinete_MDF_Menta_160x60x86"],[5,0,1.67,3.41,2.715,0.04,0.42,0.23,3,"Pe_Latao"],[5,0,0.92,3.41,2.715,0.04,0.42,0.23,3,"Pe_Latao"],[5,0,1.3,3.635,2.715,0.9,0.03,0.33,5,"Assento_Ripado_Freijo"],[5,0,1.3,3.25,3.048,1.0,0.1,0.005,3,"Rodape_Latao_Lockers"],[5,0,1.647,4.935,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_4_2"],[5,0,1.667,5.005,3.034,0.12,0.01,0.003,3,"Veneziana_4_2_3"],[5,0,1.667,5.03,3.034,0.12,0.01,0.003,3,"Veneziana_4_2_2"],[5,0,1.667,5.055,3.034,0.12,0.01,0.003,3,"Veneziana_4_2_1"],[5,0,1.745,4.645,3.03,0.014,0.15,0.01,3,"Puxador_Latao_4_2"],[5,0,1.668,4.685,3.043,0.243,0.93,0.015,68,"Porta_Locker_4_2"],[5,0,1.647,4.015,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_4_1"],[5,0,1.667,4.035,3.034,0.12,0.01,0.003,3,"Veneziana_4_1_3"],[5,0,1.667,4.06,3.034,0.12,0.01,0.003,3,"Veneziana_4_1_2"],[5,0,1.667,4.085,3.034,0.12,0.01,0.003,3,"Veneziana_4_1_1"],[5,0,1.745,3.725,3.03,0.014,0.15,0.01,3,"Puxador_Latao_4_1"],[5,0,1.668,3.74,3.043,0.243,0.88,0.015,4,"Porta_Locker_4_1"],[5,0,1.4,4.935,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_3_2"],[5,0,1.42,5.005,3.034,0.12,0.01,0.003,3,"Veneziana_3_2_3"],[5,0,1.42,5.03,3.034,0.12,0.01,0.003,3,"Veneziana_3_2_2"],[5,0,1.42,5.055,3.034,0.12,0.01,0.003,3,"Veneziana_3_2_1"],[5,0,1.497,4.645,3.03,0.015,0.15,0.01,3,"Puxador_Latao_3_2"],[5,0,1.421,4.685,3.043,0.242,0.93,0.015,4,"Porta_Locker_3_2"],[5,0,1.4,4.015,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_3_1"],[5,0,1.42,4.035,3.034,0.12,0.01,0.003,3,"Veneziana_3_1_3"],[5,0,1.42,4.06,3.034,0.12,0.01,0.003,3,"Veneziana_3_1_2"],[5,0,1.42,4.085,3.034,0.12,0.01,0.003,3,"Veneziana_3_1_1"],[5,0,1.497,3.725,3.03,0.015,0.15,0.01,3,"Puxador_Latao_3_1"],[5,0,1.421,3.74,3.043,0.242,0.88,0.015,68,"Porta_Locker_3_1"],[5,0,1.152,4.935,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_2_2"],[5,0,1.172,5.005,3.034,0.12,0.01,0.003,3,"Veneziana_2_2_3"],[5,0,1.172,5.03,3.034,0.12,0.01,0.003,3,"Veneziana_2_2_2"],[5,0,1.172,5.055,3.034,0.12,0.01,0.003,3,"Veneziana_2_2_1"],[5,0,1.25,4.645,3.03,0.015,0.15,0.01,3,"Puxador_Latao_2_2"],[5,0,1.173,4.685,3.043,0.243,0.93,0.015,68,"Porta_Locker_2_2"],[5,0,1.152,4.015,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_2_1"],[5,0,1.172,4.035,3.034,0.12,0.01,0.003,3,"Veneziana_2_1_3"],[5,0,1.172,4.06,3.034,0.12,0.01,0.003,3,"Veneziana_2_1_2"],[5,0,1.172,4.085,3.034,0.12,0.01,0.003,3,"Veneziana_2_1_1"],[5,0,1.25,3.725,3.03,0.015,0.15,0.01,3,"Puxador_Latao_2_1"],[5,0,1.173,3.74,3.043,0.243,0.88,0.015,4,"Porta_Locker_2_1"],[5,0,0.905,4.935,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_1_2"],[5,0,0.925,5.005,3.034,0.12,0.01,0.003,3,"Veneziana_1_2_3"],[5,0,0.925,5.03,3.034,0.12,0.01,0.003,3,"Veneziana_1_2_2"],[5,0,0.925,5.055,3.034,0.12,0.01,0.003,3,"Veneziana_1_2_1"],[5,0,1.003,4.645,3.03,0.015,0.15,0.01,3,"Puxador_Latao_1_2"],[5,0,0.926,4.685,3.043,0.242,0.93,0.015,4,"Porta_Locker_1_2"],[5,0,0.905,4.015,3.033,0.08,0.03,0.004,24,"Plaquinha_Nome_1_1"],[5,0,0.925,4.035,3.034,0.12,0.01,0.003,3,"Veneziana_1_1_3"],[5,0,0.925,4.06,3.034,0.12,0.01,0.003,3,"Veneziana_1_1_2"],[5,0,0.925,4.085,3.034,0.12,0.01,0.003,3,"Veneziana_1_1_1"],[5,0,1.003,3.725,3.03,0.015,0.15,0.01,3,"Puxador_Latao_1_1"],[5,0,0.926,3.74,3.043,0.242,0.88,0.015,68,"Porta_Locker_1_1"],[5,0,1.3,4.2,3.25,1.0,2.0,0.4,24,"Corpo_Lockers_MDF_Baunilha"],[5,0,-2.523,3.58,2.789,0.914,0.76,0.458,142,"Escadinha_3_Degraus_3DW"],[5,0,0.513,5.215,3.39,0.077,0.18,0.12,72,"Caixa_Produto"],[5,0,0.43,5.215,3.39,0.077,0.18,0.12,73,"Caixa_Produto"],[5,0,-0.062,5.215,3.39,0.077,0.18,0.12,74,"Caixa_Produto"],[5,0,-0.146,5.215,3.39,0.077,0.18,0.12,74,"Caixa_Produto"],[5,0,-0.228,5.215,3.39,0.077,0.18,0.12,73,"Caixa_Produto"],[5,0,0.379,4.775,3.31,0.192,0.2,0.3,75,"Caixa_Estoque"],[5,0,0.213,4.765,3.39,0.076,0.18,0.12,72,"Caixa_Produto"],[5,0,0.13,4.765,3.39,0.077,0.18,0.12,73,"Caixa_Produto"],[5,0,0.046,4.765,3.39,0.077,0.18,0.12,76,"Caixa_Produto"],[5,0,-0.062,4.765,3.39,0.077,0.18,0.12,74,"Caixa_Produto"],[5,0,-0.146,4.765,3.39,0.077,0.18,0.12,74,"Caixa_Produto"],[5,0,-0.228,4.765,3.39,0.077,0.18,0.12,74,"Caixa_Produto"],[5,0,0.533,4.315,3.39,0.076,0.18,0.12,73,"Caixa_Produto"],[5,0,0.379,4.325,3.31,0.192,0.2,0.3,75,"Caixa_Estoque"],[5,0,0.213,4.315,3.39,0.076,0.18,0.12,76,"Caixa_Produto"],[5,0,0.13,4.315,3.39,0.077,0.18,0.12,76,"Caixa_Produto"],[5,0,0.046,4.315,3.39,0.077,0.18,0.12,72,"Caixa_Produto"],[5,0,-0.139,4.35,3.31,0.256,0.25,0.3,75,"Caixa_Estoque"],[5,0,0.411,3.9,3.31,0.256,0.25,0.3,75,"Caixa_Estoque"],[5,0,0.136,3.9,3.31,0.256,0.25,0.3,75,"Caixa_Estoque"],[5,0,-0.139,3.9,3.31,0.256,0.25,0.3,75,"Caixa_Estoque"],[5,0,0.347,3.45,3.31,0.256,0.25,0.3,75,"Caixa_Estoque"],[5,0,0.072,3.45,3.31,0.256,0.25,0.3,75,"Caixa_Estoque"],[5,0,-0.171,3.425,3.31,0.192,0.2,0.3,75,"Caixa_Estoque"],[5,0,0.165,5.112,3.3,0.928,0.025,0.4,77,"Prateleira_Aco_5_h190"],[5,0,0.165,4.662,3.3,0.928,0.025,0.4,77,"Prateleira_Aco_4_h145"],[5,0,0.165,4.213,3.3,0.928,0.025,0.4,77,"Prateleira_Aco_3_h100"],[5,0,0.165,3.763,3.3,0.928,0.025,0.4,77,"Prateleira_Aco_2_h55"],[5,0,0.165,3.312,3.3,0.928,0.025,0.4,77,"Prateleira_Aco_1_h10"],[5,0,-3.018,4.2,3.032,0.035,2.0,0.035,77,"Montante_3b"],[5,0,0.618,4.2,3.482,0.022,2.0,0.035,77,"Montante_3_35x35"],[5,0,-3.018,4.2,2.325,0.035,2.0,0.034,77,"Montante_2b"],[5,0,0.165,4.2,3.482,0.022,2.0,0.035,77,"Montante_2_35x35"],[5,0,-3.018,4.2,1.617,0.035,2.0,0.035,77,"Montante_1b"],[5,0,-0.288,4.2,3.482,0.022,2.0,0.035,77,"Montante_1_35x35"],[5,0,-1.1,5.215,3.21,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-1.57,5.215,3.21,0.12,0.18,0.12,73,"Caixa_Produto"],[5,0,-1.7,5.215,3.34,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-1.83,5.215,3.21,0.12,0.18,0.12,76,"Caixa_Produto"],[5,0,-2.0,5.215,3.21,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-2.13,5.215,3.34,0.12,0.18,0.12,74,"Caixa_Produto"],[5,0,-2.26,5.215,3.21,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-3.03,5.215,3.21,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-2.56,5.215,2.609,0.12,0.18,0.105,74,"Caixa_Produto"],[5,0,-2.69,5.215,2.497,0.12,0.18,0.105,73,"Caixa_Produto"],[5,0,-1.11,4.765,3.34,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-1.24,4.765,3.21,0.12,0.18,0.12,74,"Caixa_Produto"],[5,0,-1.48,4.775,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-1.74,4.765,3.21,0.12,0.18,0.12,74,"Caixa_Produto"],[5,0,-1.87,4.765,3.34,0.12,0.18,0.12,74,"Caixa_Produto"],[5,0,-2.0,4.765,3.21,0.12,0.18,0.12,74,"Caixa_Produto"],[5,0,-2.29,4.8,3.29,0.4,0.25,0.3,75,"Caixa_Estoque"],[5,0,-2.6,4.765,3.21,0.12,0.18,0.12,73,"Caixa_Produto"],[5,0,-2.73,4.765,3.34,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-2.86,4.765,3.21,0.12,0.18,0.12,73,"Caixa_Produto"],[5,0,-2.55,4.8,2.566,0.4,0.25,0.263,75,"Caixa_Estoque"],[5,0,-1.53,4.35,3.29,0.4,0.25,0.3,75,"Caixa_Estoque"],[5,0,-1.84,4.315,3.21,0.12,0.18,0.12,73,"Caixa_Produto"],[5,0,-1.97,4.315,3.34,0.12,0.18,0.12,76,"Caixa_Produto"],[5,0,-2.1,4.315,3.21,0.12,0.18,0.12,73,"Caixa_Produto"],[5,0,-2.27,4.315,3.21,0.12,0.18,0.12,76,"Caixa_Produto"],[5,0,-2.4,4.315,3.34,0.12,0.18,0.12,73,"Caixa_Produto"],[5,0,-2.53,4.315,3.21,0.12,0.18,0.12,72,"Caixa_Produto"],[5,0,-2.77,4.325,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-3.03,4.315,3.21,0.12,0.18,0.12,73,"Caixa_Produto"],[5,0,-2.56,4.315,2.609,0.12,0.18,0.105,72,"Caixa_Produto"],[5,0,-2.69,4.315,2.497,0.12,0.18,0.105,76,"Caixa_Produto"],[5,0,-1.22,3.875,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-1.55,3.875,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-1.88,3.875,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-2.21,3.875,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-2.54,3.875,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-2.87,3.875,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-2.6,3.875,2.566,0.3,0.2,0.263,75,"Caixa_Estoque"],[5,0,-1.25,3.425,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-1.63,3.45,3.29,0.4,0.25,0.3,75,"Caixa_Estoque"],[5,0,-2.01,3.425,3.29,0.3,0.2,0.3,75,"Caixa_Estoque"],[5,0,-2.39,3.45,3.29,0.4,0.25,0.3,75,"Caixa_Estoque"],[5,0,-2.82,3.45,3.29,0.4,0.25,0.3,75,"Caixa_Estoque"],[5,0,-2.6,3.425,2.566,0.3,0.2,0.263,75,"Caixa_Estoque"],[5,0,-1.6,5.112,2.575,2.4,0.025,0.35,77,"Prateleira_Aco_5_h190"],[5,0,-1.6,4.662,2.575,2.4,0.025,0.35,77,"Prateleira_Aco_4_h145"],[5,0,-1.6,4.213,2.575,2.4,0.025,0.35,77,"Prateleira_Aco_3_h100"],[5,0,-1.6,3.763,2.575,2.4,0.025,0.35,77,"Prateleira_Aco_2_h55"],[5,0,-1.6,3.312,2.575,2.4,0.025,0.35,77,"Prateleira_Aco_1_h10"],[5,0,-1.018,4.2,3.482,0.035,2.0,0.035,77,"Montante_4b"],[5,0,-1.018,4.2,3.117,0.035,2.0,0.035,77,"Montante_4_35x35"],[5,0,-1.806,4.2,3.482,0.035,2.0,0.035,77,"Montante_3b"],[5,0,-1.806,4.2,3.117,0.035,2.0,0.035,77,"Montante_3_35x35"],[5,0,-2.595,4.2,3.482,0.035,2.0,0.035,77,"Montante_2b"],[5,0,-2.595,4.2,3.117,0.035,2.0,0.035,77,"Montante_2_35x35"],[5,0,-2.782,4.2,2.734,0.035,2.0,0.031,77,"Montante_1b"],[5,0,-2.782,4.2,2.415,0.035,2.0,0.031,77,"Montante_1_35x35"],[5,2,2.11,3.935,1.86,0.5,0.03,0.5,24,"Mez_Copa_Mesa_Tampo_D50"],[5,2,2.11,3.56,1.86,0.08,0.72,0.08,3,"Mez_Copa_Mesa_Haste"],[0,2,-1.475,0.91,3.295,0.225,0.02,0.23,70,"Bancada_Cuba_Inox_Sobrepor"],[0,0,-1.25,0.45,3.295,0.9,0.9,0.35,78,"Bancada_Conferencia_120x35x90"],[0,0,-2.6,0.88,3.3,1.6,1.76,0.4,78,"Estante_Estoque_Giro_160x40x176_Sob_Escada"],[5,0,3.42,2.913,2.45,0.04,0.015,1.9,2,"Perfil_LED_Embutido_Teto_Lateral"],[5,0,2.39,2.913,3.42,2.18,0.015,0.04,2,"Perfil_LED_Embutido_Teto_Fundo"],[5,4,3.29,0.64,2.25,0.12,0.38,0.38,79,"Almofada_Bola_Baunilha_D380"],[5,3,2.8,0.64,3.29,0.38,0.38,0.12,38,"Almofada_Bola_Morango_D380"],[5,3,1.5,0.64,3.29,0.38,0.38,0.12,36,"Almofada_Bola_Pistache_D380"],[5,0,3.476,2.265,2.55,0.012,0.63,0.36,80,"Placa_Acrilico_Suporte_Neon_e12"],[5,0,3.462,2.33,2.652,0.012,0.112,0.057,40,"Neon_Flex_Mordida_D12"],[5,0,3.462,2.259,2.55,0.016,0.558,0.276,40,"Neon_Flex_Contorno_Picole_D16"],[5,0,3.388,1.94,3.1,0.187,1.32,0.4,81,"Nicho_Arco_2_400x1300x180_MDF_Laca_Baunilha"],[5,0,3.388,1.94,2.0,0.187,1.32,0.4,81,"Nicho_Arco_1_400x1300x180_MDF_Laca_Baunilha"],[5,0,3.491,1.905,3.435,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,3.395,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,3.355,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,3.315,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,2.765,3.275,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,3.275,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,3.235,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,3.235,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,3.195,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,3.195,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,3.155,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,3.155,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,3.115,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,3.115,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,3.075,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,3.075,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,3.035,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,3.035,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,2.995,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.995,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,2.955,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.955,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,2.915,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.915,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,1.905,2.875,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.835,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.795,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.755,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.715,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.675,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.635,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.595,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.555,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.515,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.475,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.435,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.395,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.355,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.315,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.275,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,2.235,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,2.765,2.195,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.195,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,2.155,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.155,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,2.115,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.115,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,2.075,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.075,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,2.035,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,2.035,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,1.995,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,1.995,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,1.955,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,1.955,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,1.915,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,1.915,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,1.875,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,1.875,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,1.835,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,1.835,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,2.765,1.795,0.018,0.31,0.02,68,"Ripa_Lateral_Alta"],[5,0,3.491,1.09,1.795,0.018,0.4,0.02,68,"Ripa_Lateral_Baixa"],[5,0,3.491,1.905,1.755,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,1.715,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,1.675,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,1.635,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,1.595,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,1.555,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.491,1.905,1.515,0.018,2.03,0.02,68,"Ripa_Lateral"],[5,0,3.435,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.395,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.355,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.315,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.275,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.235,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.195,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.155,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.115,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.075,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,3.035,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.995,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.955,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.915,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.875,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.835,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.795,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.755,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.715,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.675,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,1.435,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,1.395,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,1.355,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,1.315,1.905,3.491,0.02,2.03,0.018,68,"Ripa_Fundo"],[5,0,2.382,0.445,2.607,2.2,0.89,1.75,24,"Testeiras_Laterais_MDF_Baunilha_e18"],[5,0,2.391,0.88,2.616,2.182,0.02,1.732,3,"Arremate_Latao_Topo_Encosto"],[5,0,2.391,0.66,2.616,2.182,0.42,1.732,24,"Encosto_Painel_MDF_Laca_Baunilha_e32"],[5,0,2.377,0.66,2.603,2.146,0.42,1.695,82,"Encosto_Gomos_Verticais_Veludo_Salvia"],[5,0,2.325,0.394,2.55,2.05,0.128,1.6,83,"Assento_Espuma_D33_Veludo_Rosa_Capitone"],[5,0,2.128,0.19,2.353,1.615,0.24,1.165,68,"Ripado_Frontal_Base_20x15_passo32"],[5,0,2.415,0.025,2.64,2.17,0.05,1.72,3,"Rodape_Recuado_Latao_h50"],[5,0,2.4,0.19,2.625,2.2,0.28,1.75,68,"Base_Caixa_MDF18_Laca_Rosa"],[5,4,3.47,1.6,2.5,0.03,0.47,0.47,71,"Selfie_Luz_de_Anel_D44"],[5,2,1.25,0.485,1.8,0.44,0.03,0.44,3,"Selfie_Mesinha_Tampo_Latao_D44"],[5,2,1.25,0.235,1.8,0.05,0.47,0.05,3,"Selfie_Mesinha_Haste_Latao"],[5,2,2.05,0.005,2.45,1.0,0.01,1.0,84,"Selfie_Tapete_Redondo_D100"],[5,0,2.05,1.835,3.447,0.82,1.67,0.005,23,"Selfie_Espelho_Prata_4mm"],[5,0,2.05,1.86,3.455,0.98,1.82,0.01,68,"Selfie_Moldura_Ondulada_Laca_Rosa"],[5,0,2.05,1.9,3.48,1.2,2.0,0.04,85,"Selfie_Painel_Arco_Laca_Salvia"],[1,1,2.45,2.62,-2.69,0.14,0.14,0.14,86,"Casquinha_Cereja_D14"],[1,1,2.43,2.25,-2.7,0.64,0.64,0.64,36,"Casquinha_Bola_Pistache_D64"],[1,1,2.4,1.62,-2.72,0.84,0.84,0.84,38,"Casquinha_Bola_Morango_D84"],[1,5,2.4,0.825,-2.72,0.76,0.95,0.76,61,"Casquinha_Cone_Waffle_Fibra"],[1,2,2.4,0.175,-2.72,0.72,0.35,0.72,71,"Casquinha_Base_Pedestal_D72"],[1,0,2.4,1.46,-2.01,1.14,2.92,0.04,3,"Casquinha_Nicho_Filete_Latao"],[1,0,2.4,1.45,-1.96,1.1,2.9,0.08,85,"Casquinha_Nicho_Arco_Laca_Salvia"],[4,2,0.0,4.31,0.0,0.92,1.38,0.92,87,"Mastro_Revestimento_Espiral_Superior_D92_ate_teto_500"],[4,1,0.0,3.498,0.0,1.364,0.301,1.364,88,"Coroa_Bolas_de_Sorvete_D200_Topo"],[4,2,0.0,3.17,0.0,2.124,0.224,2.124,2,"Anel_LED_Indireto_Sob_Cobertura"],[4,0,-0.728,3.189,-0.596,0.039,0.011,0.032,31,"Confeito"],[4,0,0.308,3.061,-1.102,0.041,0.011,0.021,32,"Confeito"],[4,1,-0.978,3.057,-0.604,0.036,0.011,0.036,33,"Confeito"],[4,0,-0.336,3.382,-0.542,0.041,0.011,0.028,31,"Confeito"],[4,0,-0.874,3.224,-0.151,0.022,0.011,0.041,30,"Confeito"],[4,0,-1.192,2.975,0.455,0.017,0.011,0.041,31,"Confeito"],[4,0,-0.764,3.288,0.188,0.011,0.011,0.04,31,"Confeito"],[4,1,0.519,2.989,1.144,0.038,0.011,0.033,32,"Confeito"],[4,0,0.35,3.114,1.001,0.04,0.011,0.028,30,"Confeito"],[4,0,0.373,2.997,-1.186,0.041,0.011,0.015,33,"Confeito"],[4,0,0.714,3.325,-0.139,0.022,0.011,0.042,31,"Confeito"],[4,0,0.59,3.001,1.088,0.041,0.011,0.027,31,"Confeito"],[4,0,1.155,3.05,-0.115,0.018,0.011,0.041,33,"Confeito"],[4,0,0.609,3.264,0.553,0.026,0.011,0.041,32,"Confeito"],[4,1,0.575,2.947,-1.189,0.038,0.011,0.034,30,"Confeito"],[4,0,0.05,3.277,0.801,0.041,0.011,0.018,32,"Confeito"],[4,0,-0.106,3.362,-0.66,0.04,0.011,0.029,30,"Confeito"],[4,0,-0.768,2.957,-1.056,0.042,0.011,0.02,31,"Confeito"],[4,0,0.063,2.986,-1.259,0.041,0.011,0.014,32,"Confeito"],[4,1,-0.774,3.256,-0.319,0.038,0.011,0.034,29,"Confeito"],[4,0,0.508,3.208,-0.758,0.041,0.011,0.024,29,"Confeito"],[4,1,0.123,3.195,-0.925,0.038,0.011,0.033,30,"Confeito"],[4,0,-0.558,3.033,-1.047,0.031,0.011,0.039,33,"Confeito"],[4,0,1.308,2.954,-0.037,0.016,0.011,0.041,29,"Confeito"],[4,0,-1.169,3.041,0.111,0.014,0.011,0.04,31,"Confeito"],[4,1,0.911,3.059,0.694,0.034,0.011,0.039,32,"Confeito"],[4,0,-0.075,3.193,-0.932,0.041,0.011,0.023,32,"Confeito"],[4,0,0.338,2.947,1.277,0.041,0.011,0.021,29,"Confeito"],[4,0,-0.645,3.179,-0.707,0.022,0.011,0.042,31,"Confeito"],[4,0,-0.745,3.023,-0.941,0.041,0.011,0.027,30,"Confeito"],[4,0,-1.158,3.037,-0.228,0.032,0.011,0.039,30,"Confeito"],[4,0,0.408,3.035,-1.11,0.04,0.011,0.029,32,"Confeito"],[4,0,0.072,3.2,0.92,0.041,0.011,0.015,31,"Confeito"],[4,0,0.61,3.269,-0.542,0.02,0.011,0.041,33,"Confeito"],[4,0,0.704,2.954,1.104,0.04,0.011,0.03,32,"Confeito"],[4,0,-0.66,3.349,0.204,0.013,0.011,0.041,33,"Confeito"],[4,1,-0.58,3.123,0.87,0.036,0.011,0.037,30,"Confeito"],[4,1,1.173,2.993,-0.434,0.038,0.011,0.034,31,"Confeito"],[4,0,-0.921,3.003,0.819,0.041,0.011,0.027,32,"Confeito"],[4,0,1.037,3.127,-0.012,0.021,0.011,0.042,31,"Confeito"],[4,0,0.188,3.296,0.75,0.04,0.011,0.029,30,"Confeito"],[4,0,-0.486,2.998,-1.141,0.041,0.011,0.026,29,"Confeito"],[4,0,-0.034,2.954,-1.31,0.041,0.011,0.026,33,"Confeito"],[4,0,-1.018,2.971,-0.781,0.019,0.011,0.042,32,"Confeito"],[4,0,-1.063,3.062,0.413,0.026,0.011,0.041,32,"Confeito"],[4,0,0.715,3.011,-0.988,0.041,0.011,0.026,31,"Confeito"],[4,0,-0.334,3.228,-0.816,0.042,0.011,0.023,30,"Confeito"],[4,0,0.571,3.247,-0.631,0.021,0.011,0.041,32,"Confeito"],[4,0,1.008,2.985,0.76,0.025,0.011,0.041,29,"Confeito"],[4,0,0.567,3.033,1.043,0.04,0.011,0.031,31,"Confeito"],[4,0,-0.454,3.055,-1.058,0.04,0.011,0.03,30,"Confeito"],[4,0,1.228,2.954,-0.455,0.027,0.011,0.04,30,"Confeito"],[4,0,0.485,3.291,-0.614,0.027,0.011,0.041,30,"Confeito"],[4,0,-1.097,3.088,-0.058,0.016,0.011,0.041,31,"Confeito"],[4,1,-0.701,3.119,0.785,0.034,0.011,0.038,30,"Confeito"],[4,0,-0.551,3.002,-1.106,0.029,0.011,0.04,30,"Confeito"],[4,1,0.949,3.1,0.517,0.036,0.011,0.036,31,"Confeito"],[4,0,1.179,3.023,-0.228,0.013,0.011,0.041,29,"Confeito"],[4,0,-0.743,3.062,-0.866,0.041,0.011,0.02,30,"Confeito"],[4,0,-0.214,3.091,-1.075,0.042,0.011,0.023,29,"Confeito"],[4,0,1.152,3.054,-0.068,0.015,0.011,0.041,30,"Confeito"],[4,0,1.271,2.959,0.284,0.021,0.011,0.041,29,"Confeito"],[4,0,0.373,3.151,-0.929,0.041,0.011,0.015,30,"Confeito"],[4,0,-0.708,2.954,-1.103,0.039,0.011,0.032,33,"Confeito"],[4,1,0.157,3.168,-0.961,0.038,0.011,0.034,29,"Confeito"],[4,0,-0.483,3.038,-1.074,0.042,0.011,0.02,29,"Confeito"],[4,0,-0.177,2.962,-1.287,0.042,0.011,0.023,29,"Confeito"],[4,1,0.704,3.046,0.929,0.038,0.011,0.033,31,"Confeito"],[4,0,-0.188,3.276,-0.784,0.041,0.011,0.016,33,"Confeito"],[4,0,-1.215,3.011,-0.108,0.023,0.011,0.042,33,"Confeito"],[4,1,0.631,3.252,-0.56,0.034,0.011,0.038,29,"Confeito"],[4,0,0.906,3.208,0.095,0.024,0.011,0.042,31,"Confeito"],[4,0,-0.376,2.942,1.275,0.041,0.011,0.016,32,"Confeito"],[4,0,0.604,3.256,-0.578,0.022,0.011,0.041,33,"Confeito"],[4,1,-0.605,3.38,-0.215,0.038,0.011,0.034,30,"Confeito"],[4,0,-0.835,3.167,0.503,0.02,0.011,0.042,32,"Confeito"],[4,0,-0.84,2.954,1.004,0.025,0.011,0.042,31,"Confeito"],[4,0,1.076,3.103,-0.01,0.024,0.011,0.041,31,"Confeito"],[4,0,0.899,3.128,-0.517,0.019,0.011,0.042,29,"Confeito"],[4,0,1.138,2.958,-0.635,0.031,0.011,0.039,32,"Confeito"],[4,0,0.275,3.059,1.111,0.041,0.011,0.017,31,"Confeito"],[4,0,0.964,3.049,0.649,0.026,0.011,0.041,31,"Confeito"],[4,1,0.484,3.062,1.034,0.034,0.011,0.038,33,"Confeito"],[4,1,-0.451,3.163,-0.871,0.033,0.011,0.038,29,"Confeito"],[4,0,-0.062,2.994,-1.246,0.04,0.011,0.028,32,"Confeito"],[4,0,-1.079,3.099,-0.067,0.033,0.011,0.039,33,"Confeito"],[4,0,-0.349,2.95,-1.271,0.042,0.011,0.022,30,"Confeito"],[4,0,-0.998,3.152,-0.033,0.021,0.011,0.041,29,"Confeito"],[4,0,-0.958,3.124,-0.41,0.016,0.011,0.041,29,"Confeito"],[4,1,0.537,3.124,-0.893,0.033,0.011,0.038,33,"Confeito"],[4,1,0.76,3.031,0.915,0.038,0.011,0.034,29,"Confeito"],[4,0,0.923,3.171,0.303,0.015,0.011,0.041,31,"Confeito"],[4,0,0.811,3.025,0.885,0.029,0.011,0.04,30,"Confeito"],[4,0,1.289,2.943,0.318,0.028,0.011,0.041,33,"Confeito"],[4,0,-0.812,3.265,-0.121,0.013,0.011,0.04,30,"Confeito"],[4,0,0.801,3.099,-0.727,0.027,0.011,0.041,32,"Confeito"],[4,0,0.563,3.245,-0.64,0.028,0.011,0.041,29,"Confeito"],[4,1,-1.026,3.045,-0.558,0.037,0.011,0.036,30,"Confeito"],[4,0,-1.107,3.019,0.483,0.016,0.011,0.041,29,"Confeito"],[4,0,-0.803,3.011,-0.918,0.025,0.011,0.041,30,"Confeito"],[4,0,-0.091,3.417,0.577,0.042,0.011,0.021,31,"Confeito"],[4,0,-0.778,3.273,-0.221,0.026,0.011,0.041,29,"Confeito"],[4,1,0.847,3.115,0.633,0.034,0.011,0.037,31,"Confeito"],[4,0,0.646,3.193,0.674,0.03,0.011,0.04,31,"Confeito"],[4,0,1.077,2.973,0.694,0.04,0.011,0.029,29,"Confeito"],[4,0,0.103,3.167,-0.97,0.04,0.011,0.012,30,"Confeito"],[4,0,-1.045,3.107,-0.239,0.02,0.011,0.042,30,"Confeito"],[4,0,-1.317,2.949,0.08,0.029,0.011,0.04,30,"Confeito"],[4,0,-0.795,3.111,0.708,0.041,0.011,0.021,30,"Confeito"],[4,0,1.165,3.014,-0.344,0.017,0.011,0.042,30,"Confeito"],[4,0,-0.744,2.993,-1.005,0.025,0.011,0.041,33,"Confeito"],[4,0,-0.241,3.119,1.023,0.041,0.011,0.026,32,"Confeito"],[4,1,-0.477,2.95,-1.229,0.036,0.011,0.036,30,"Confeito"],[4,0,0.351,3.195,-0.865,0.04,0.011,0.031,29,"Confeito"],[4,1,-0.981,2.947,0.885,0.035,0.011,0.037,32,"Confeito"],[4,0,-0.535,3.237,-0.68,0.039,0.011,0.031,29,"Confeito"],[4,0,0.461,3.325,0.566,0.041,0.011,0.027,31,"Confeito"],[4,1,0.583,3.053,0.999,0.034,0.011,0.038,30,"Confeito"],[4,0,0.58,3.076,-0.957,0.041,0.011,0.025,33,"Confeito"],[4,0,-0.792,3.063,0.817,0.021,0.011,0.041,29,"Confeito"],[4,0,-0.746,3.244,-0.415,0.024,0.011,0.042,32,"Confeito"],[4,0,0.697,3.253,0.467,0.017,0.011,0.041,33,"Confeito"],[4,1,-0.917,3.01,0.806,0.036,0.011,0.036,33,"Confeito"],[4,0,0.827,3.152,0.559,0.022,0.011,0.042,32,"Confeito"],[4,1,-0.308,3.188,-0.893,0.037,0.011,0.036,29,"Confeito"],[4,0,0.965,3.148,0.277,0.017,0.011,0.041,29,"Confeito"],[4,0,0.333,3.208,-0.849,0.041,0.011,0.018,29,"Confeito"],[4,0,-0.572,3.248,0.628,0.02,0.011,0.041,31,"Confeito"],[4,0,0.673,3.087,0.871,0.041,0.011,0.03,33,"Confeito"],[4,0,1.08,3.083,-0.245,0.03,0.011,0.04,30,"Confeito"],[4,0,-0.973,3.079,0.543,0.04,0.011,0.029,31,"Confeito"],[4,0,0.365,3.154,-0.929,0.04,0.011,0.011,33,"Confeito"],[4,0,-0.591,2.997,-1.094,0.041,0.011,0.014,32,"Confeito"],[4,0,-0.916,3.132,0.473,0.013,0.011,0.041,32,"Confeito"],[4,0,0.545,2.99,1.129,0.041,0.011,0.016,33,"Confeito"],[4,0,0.174,3.114,1.046,0.041,0.011,0.027,31,"Confeito"],[4,0,0.078,3.112,1.059,0.04,0.011,0.029,32,"Confeito"],[4,0,-0.064,3.014,-1.213,0.039,0.011,0.032,33,"Confeito"],[4,0,0.521,3.104,-0.939,0.041,0.011,0.019,30,"Confeito"],[4,0,-0.203,2.977,-1.259,0.041,0.011,0.025,33,"Confeito"],[4,0,0.71,3.01,0.995,0.025,0.011,0.041,31,"Confeito"],[4,0,0.49,3.388,0.395,0.029,0.011,0.04,31,"Confeito"],[4,0,1.156,3.045,0.174,0.018,0.011,0.041,33,"Confeito"],[4,0,0.723,3.075,-0.858,0.041,0.011,0.019,29,"Confeito"],[4,0,0.495,3.022,1.098,0.041,0.011,0.027,30,"Confeito"],[4,0,-0.31,2.942,-1.291,0.04,0.011,0.028,32,"Confeito"],[4,1,-0.52,3.428,0.226,0.034,0.011,0.038,32,"Confeito"],[4,0,-0.039,3.095,-1.087,0.041,0.011,0.025,29,"Confeito"],[4,0,-0.384,3.07,-1.062,0.041,0.011,0.025,33,"Confeito"],[4,0,0.688,3.138,-0.756,0.041,0.011,0.026,32,"Confeito"],[4,0,0.772,3.164,-0.602,0.041,0.011,0.025,29,"Confeito"],[4,1,0.521,3.108,0.933,0.038,0.011,0.034,33,"Confeito"],[4,0,0.126,3.115,-1.051,0.041,0.011,0.015,30,"Confeito"],[4,0,0.684,3.136,0.761,0.039,0.011,0.033,30,"Confeito"],[4,0,-1.317,2.946,-0.121,0.013,0.011,0.04,32,"Confeito"],[4,0,-0.059,3.067,-1.133,0.04,0.011,0.026,32,"Confeito"],[4,0,-0.615,2.945,1.173,0.039,0.011,0.033,29,"Confeito"],[4,0,-0.99,3.115,0.368,0.015,0.011,0.041,30,"Confeito"],[4,1,0.456,2.987,-1.171,0.034,0.011,0.039,33,"Confeito"],[4,0,1.311,2.954,0.035,0.022,0.011,0.041,33,"Confeito"],[4,0,-0.034,3.334,0.713,0.041,0.011,0.016,31,"Confeito"],[4,0,0.16,3.009,1.214,0.038,0.011,0.032,30,"Confeito"],[4,0,0.499,3.067,-1.018,0.042,0.011,0.025,33,"Confeito"],[4,0,-0.943,3.144,-0.368,0.016,0.011,0.041,31,"Confeito"],[4,1,-0.845,3.232,-0.229,0.036,0.011,0.036,31,"Confeito"],[4,0,-1.276,2.942,-0.37,0.018,0.011,0.042,29,"Confeito"],[4,0,-0.024,3.08,1.112,0.042,0.011,0.017,32,"Confeito"],[4,0,0.42,3.014,1.141,0.041,0.011,0.017,33,"Confeito"],[4,0,-0.728,3.143,0.705,0.039,0.011,0.033,29,"Confeito"],[4,0,0.446,2.974,1.198,0.04,0.011,0.012,33,"Confeito"],[4,2,0.0,0.97,0.0,1.0,0.04,1.0,3,"Anel_Latao_D100_1"],[4,2,0.0,2.205,0.0,0.92,2.51,0.92,87,"Mastro_Revestimento_Espiral_Inferior_D92"],[4,5,-1.127,2.339,0.466,0.183,0.298,0.183,38,"Pendente_Casquinha_Morango_8"],[4,0,-0.467,2.37,1.127,0.094,0.18,0.062,36,"Pendente_Picole_Pistache_7"],[4,5,0.466,2.339,1.128,0.183,0.298,0.183,36,"Pendente_Casquinha_Pistache_6"],[4,0,1.127,2.37,0.467,0.062,0.18,0.094,38,"Pendente_Picole_Morango_5"],[4,5,1.128,2.339,-0.466,0.183,0.298,0.183,38,"Pendente_Casquinha_Morango_4"],[4,0,0.467,2.37,-1.127,0.094,0.18,0.062,36,"Pendente_Picole_Pistache_3"],[4,5,-0.466,2.339,-1.127,0.183,0.298,0.183,36,"Pendente_Casquinha_Pistache_2"],[4,0,-1.127,2.37,-0.467,0.062,0.18,0.094,38,"Pendente_Picole_Morango_1"],[4,2,1.127,2.7,-0.466,0.008,0.48,0.007,3,"Pendente_Haste_8"],[4,2,0.467,2.7,-1.127,0.008,0.48,0.007,3,"Pendente_Haste_7"],[4,2,-0.467,2.7,-1.127,0.008,0.48,0.007,3,"Pendente_Haste_6"],[4,2,-1.127,2.7,-0.466,0.008,0.48,0.007,3,"Pendente_Haste_5"],[4,2,-1.127,2.7,0.466,0.008,0.48,0.007,3,"Pendente_Haste_4"],[4,2,-0.467,2.7,1.128,0.008,0.48,0.007,3,"Pendente_Haste_3"],[4,2,0.467,2.7,1.128,0.008,0.48,0.007,3,"Pendente_Haste_2"],[4,2,1.127,2.7,0.466,0.008,0.48,0.007,3,"Pendente_Haste_1"],[4,2,0.0,3.55,0.0,1.0,0.14,1.0,3,"Guarda_Sol_Anel_Topo_Latao"],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",337.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",315.0,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",292.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",270.0,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",247.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",225.0,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",202.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",180.0,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",157.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",135.0,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",112.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",90.0,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",67.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",45.0,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,90,"Babado do guarda-sol",22.5,22.5],[4,7,0.0,2.72,0.0,2.82,0.18,2.82,91,"Babado do guarda-sol",0.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 16 do guarda-sol",337.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 15 do guarda-sol",315.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 14 do guarda-sol",292.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 13 do guarda-sol",270.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 12 do guarda-sol",247.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 11 do guarda-sol",225.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 10 do guarda-sol",202.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 9 do guarda-sol",180.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 8 do guarda-sol",157.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 7 do guarda-sol",135.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 6 do guarda-sol",112.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 5 do guarda-sol",90.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 4 do guarda-sol",67.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 3 do guarda-sol",45.0,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,90,"Gomo 2 do guarda-sol",22.5,22.5],[4,6,0.0,2.87,0.0,2.746,0.61,2.746,91,"Gomo 1 do guarda-sol",0.0,22.5],[4,2,0.591,1.03,-0.245,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_8"],[4,2,0.245,1.03,-0.591,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_7"],[4,2,-0.245,1.03,-0.591,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_6"],[4,2,-0.591,1.03,-0.245,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_5"],[4,2,-0.591,1.03,0.245,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_4"],[4,2,-0.245,1.03,0.591,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_3"],[4,2,0.245,1.03,0.591,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_2"],[4,2,0.591,1.03,0.245,0.1,0.16,0.1,92,"Ilha_Cupula_Vidro_Prova_1"],[4,2,0.0,0.025,0.0,1.62,0.05,1.62,3,"Ilha_Rodape_Latao"],[4,2,0.0,0.925,0.0,1.68,0.05,1.68,71,"Ilha_Tampo_Quartzo_D168"],[4,2,0.0,0.45,0.0,1.6,0.9,1.6,24,"Ilha_Corpo_MDF_Laca_Baunilha_D160"],[3,2,3.3,1.347,0.835,0.05,0.165,0.05,52,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,0.675,0.05,0.165,0.05,53,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,0.515,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,0.835,0.05,0.165,0.05,55,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,0.675,0.05,0.165,0.05,56,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,0.515,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,0.835,0.05,0.165,0.05,52,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,0.675,0.05,0.165,0.05,53,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,0.515,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,0.06,0.05,0.165,0.05,55,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-0.1,0.05,0.165,0.05,56,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-0.26,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,0.06,0.05,0.165,0.05,52,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-0.1,0.05,0.165,0.05,53,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-0.26,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,0.06,0.05,0.165,0.05,55,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-0.1,0.05,0.165,0.05,56,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-0.26,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-0.715,0.05,0.165,0.05,52,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-0.875,0.05,0.165,0.05,53,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-1.035,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-0.715,0.05,0.165,0.05,55,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-0.875,0.05,0.165,0.05,56,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-1.035,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-0.715,0.05,0.165,0.05,52,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-0.875,0.05,0.165,0.05,53,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-1.035,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-1.49,0.05,0.165,0.05,55,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-1.65,0.05,0.165,0.05,56,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,1.347,-1.81,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-1.49,0.05,0.165,0.05,52,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-1.65,0.05,0.165,0.05,53,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.848,-1.81,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-1.49,0.05,0.165,0.05,55,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-1.65,0.05,0.165,0.05,56,"Frasco_Padrao_DocePele_100ml"],[3,2,3.3,0.432,-1.81,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,0,3.275,1.25,0.675,0.35,0.03,0.6,3,"Prateleira_Latao_N4_h125"],[3,0,3.275,0.75,0.675,0.35,0.03,0.6,3,"Prateleira_Latao_N4_h75"],[3,0,3.275,1.25,-0.1,0.35,0.03,0.6,3,"Prateleira_Latao_N3_h125"],[3,0,3.275,0.75,-0.1,0.35,0.03,0.6,3,"Prateleira_Latao_N3_h75"],[3,0,3.275,1.25,-0.875,0.35,0.03,0.6,3,"Prateleira_Latao_N2_h125"],[3,0,3.275,0.75,-0.875,0.35,0.03,0.6,3,"Prateleira_Latao_N2_h75"],[3,0,3.275,1.25,-1.65,0.35,0.03,0.6,3,"Prateleira_Latao_N1_h125"],[3,0,3.275,0.75,-1.65,0.35,0.03,0.6,3,"Prateleira_Latao_N1_h75"],[3,0,3.475,1.2,-0.5,0.05,2.4,3.1,81,"Nichos_Fundo_Ceramica_Esmaltada"],[3,0,3.275,1.2,-0.5,0.35,2.4,3.1,85,"Nichos_Painel_Arcos_MDF_Laca_Salvia_e35"],[3,0,-2.35,1.13,1.52,0.2,0.1,0.2,93,"Balcao_Sabor_Doce_de_Leite"],[3,0,-2.35,1.06,1.52,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_09"],[3,0,-2.35,1.13,1.265,0.2,0.1,0.2,94,"Balcao_Sabor_Amora"],[3,0,-2.35,1.06,1.265,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_08"],[3,0,-2.35,1.13,1.01,0.2,0.1,0.2,95,"Balcao_Sabor_Pistache"],[3,0,-2.35,1.06,1.01,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_07"],[3,0,-2.35,1.13,0.755,0.2,0.1,0.2,96,"Balcao_Sabor_Azul_Ceu"],[3,0,-2.35,1.06,0.755,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_06"],[3,0,-2.35,1.13,0.5,0.2,0.1,0.2,97,"Balcao_Sabor_Framboesa"],[3,0,-2.35,1.06,0.5,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_05"],[3,0,-2.35,1.13,0.245,0.2,0.1,0.2,98,"Balcao_Sabor_Rosa"],[3,0,-2.35,1.06,0.245,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_04"],[3,0,-2.35,1.13,-0.01,0.2,0.1,0.2,99,"Balcao_Sabor_Lavanda"],[3,0,-2.35,1.06,-0.01,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_03"],[3,0,-2.35,1.13,-0.265,0.2,0.1,0.2,100,"Balcao_Sabor_Caramelo"],[3,0,-2.35,1.06,-0.265,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_02"],[3,0,-2.35,1.13,-0.52,0.2,0.1,0.2,79,"Balcao_Sabor_Baunilha"],[3,0,-2.35,1.06,-0.52,0.36,0.04,0.2,70,"Balcao_Cuba_Sabor_01"],[3,0,-3.495,2.85,-0.2,0.01,0.8,0.44,80,"Placa_Acrilico_Suporte_Neon_e10"],[3,0,-3.478,3.17,-0.2,0.012,0.072,0.072,40,"Neon_Cereja_Rosa"],[3,0,-3.478,3.029,-0.2,0.016,0.237,0.334,40,"Neon_Bola_Rosa"],[3,5,-3.478,2.672,-0.199,0.016,0.392,0.279,39,"Neon_Cone_Menta"],[3,2,-3.4,2.19,0.61,0.03,0.1,0.03,52,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,2.205,0.313,0.04,0.13,0.04,53,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,2.205,0.23,0.04,0.13,0.04,54,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,2.205,0.147,0.04,0.13,0.04,55,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,2.19,-0.15,0.03,0.1,0.03,56,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,2.19,-0.91,0.03,0.1,0.03,51,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,2.205,-1.207,0.04,0.13,0.04,52,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,2.205,-1.29,0.04,0.13,0.04,53,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,2.205,-1.373,0.04,0.13,0.04,54,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,2.206,1.18,0.04,0.132,0.04,101,"Frasco_Padrao_DocePele_Perfume_BackBar_45"],[3,2,-3.4,2.223,0.8,0.05,0.165,0.05,102,"Frasco_Padrao_DocePele_Perfume_BackBar_43"],[3,2,-3.4,2.235,0.42,0.058,0.19,0.058,103,"Frasco_Padrao_DocePele_Perfume_BackBar_41"],[3,2,-3.4,2.206,0.04,0.04,0.132,0.04,101,"Frasco_Padrao_DocePele_Perfume_BackBar_39"],[3,2,-3.4,2.223,-0.34,0.05,0.165,0.05,102,"Frasco_Padrao_DocePele_Perfume_BackBar_37"],[3,2,-3.4,2.235,-0.72,0.058,0.19,0.058,103,"Frasco_Padrao_DocePele_Perfume_BackBar_35"],[3,2,-3.4,2.206,-1.1,0.04,0.132,0.04,101,"Frasco_Padrao_DocePele_Perfume_BackBar_33"],[3,2,-3.4,2.223,-1.48,0.05,0.165,0.05,102,"Frasco_Padrao_DocePele_Perfume_BackBar_31"],[3,2,-3.4,2.223,0.99,0.05,0.165,0.05,104,"Frasco_Padrao_DocePele_Perfume_BackBar_44"],[3,2,-3.4,2.223,-0.53,0.05,0.165,0.05,105,"Frasco_Padrao_DocePele_Perfume_BackBar_36"],[3,0,-3.322,2.107,-0.2,0.015,0.006,2.96,2,"Fita_LED_Sob_Prateleira"],[3,0,-3.297,2.125,-0.2,0.006,0.03,3.0,3,"Friso_Latao_Frontal"],[3,0,-3.394,2.125,-0.2,0.188,0.03,3.0,68,"Prateleira_MDF_Laca_Rosa_e30"],[3,2,-3.4,1.86,1.12,0.03,0.1,0.03,55,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.875,0.823,0.04,0.13,0.04,56,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.875,0.74,0.04,0.13,0.04,51,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.875,0.657,0.04,0.13,0.04,52,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.86,0.36,0.03,0.1,0.03,53,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.86,-0.4,0.03,0.1,0.03,54,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.875,-0.697,0.04,0.13,0.04,55,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.875,-0.78,0.04,0.13,0.04,56,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.875,-0.863,0.04,0.13,0.04,51,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.86,-1.16,0.03,0.1,0.03,52,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.893,0.93,0.05,0.165,0.05,106,"Frasco_Padrao_DocePele_Perfume_BackBar_29"],[3,2,-3.4,1.905,0.55,0.058,0.19,0.058,104,"Frasco_Padrao_DocePele_Perfume_BackBar_27"],[3,2,-3.4,1.876,0.17,0.04,0.132,0.04,105,"Frasco_Padrao_DocePele_Perfume_BackBar_25"],[3,2,-3.4,1.893,-0.21,0.05,0.165,0.05,106,"Frasco_Padrao_DocePele_Perfume_BackBar_23"],[3,2,-3.4,1.905,-0.59,0.058,0.19,0.058,104,"Frasco_Padrao_DocePele_Perfume_BackBar_21"],[3,2,-3.4,1.876,-0.97,0.04,0.132,0.04,105,"Frasco_Padrao_DocePele_Perfume_BackBar_19"],[3,2,-3.4,1.893,-1.35,0.05,0.165,0.05,106,"Frasco_Padrao_DocePele_Perfume_BackBar_17"],[3,2,-3.4,1.893,-0.02,0.05,0.165,0.05,103,"Frasco_Padrao_DocePele_Perfume_BackBar_24"],[3,2,-3.4,1.893,-1.54,0.05,0.165,0.05,101,"Frasco_Padrao_DocePele_Perfume_BackBar_16"],[3,0,-3.322,1.777,-0.2,0.015,0.006,2.96,2,"Fita_LED_Sob_Prateleira"],[3,0,-3.297,1.795,-0.2,0.006,0.03,3.0,3,"Friso_Latao_Frontal"],[3,0,-3.394,1.795,-0.2,0.188,0.03,3.0,68,"Prateleira_MDF_Laca_Rosa_e30"],[3,2,-3.4,1.53,0.87,0.03,0.1,0.03,53,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.53,0.11,0.03,0.1,0.03,54,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.545,-0.187,0.04,0.13,0.04,55,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.545,-0.27,0.04,0.13,0.04,56,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.545,-0.353,0.04,0.13,0.04,51,"Frasco_Padrao_DocePele_50ml"],[3,2,-3.4,1.53,-0.65,0.03,0.1,0.03,52,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.53,-1.41,0.03,0.1,0.03,53,"Frasco_Padrao_DocePele_30ml"],[3,2,-3.4,1.546,1.06,0.04,0.132,0.04,102,"Frasco_Padrao_DocePele_Perfume_BackBar_15"],[3,2,-3.4,1.562,0.68,0.05,0.165,0.05,103,"Frasco_Padrao_DocePele_Perfume_BackBar_13"],[3,2,-3.4,1.575,0.3,0.058,0.19,0.058,101,"Frasco_Padrao_DocePele_Perfume_BackBar_11"],[3,2,-3.4,1.546,-0.08,0.04,0.132,0.04,102,"Frasco_Padrao_DocePele_Perfume_BackBar_9"],[3,2,-3.4,1.562,-0.46,0.05,0.165,0.05,103,"Frasco_Padrao_DocePele_Perfume_BackBar_7"],[3,2,-3.4,1.575,-0.84,0.058,0.19,0.058,101,"Frasco_Padrao_DocePele_Perfume_BackBar_5"],[3,2,-3.4,1.546,-1.22,0.04,0.132,0.04,102,"Frasco_Padrao_DocePele_Perfume_BackBar_3"],[3,2,-3.4,1.562,-1.6,0.05,0.165,0.05,103,"Frasco_Padrao_DocePele_Perfume_BackBar_1"],[3,2,-3.4,1.562,0.49,0.05,0.165,0.05,106,"Frasco_Padrao_DocePele_Perfume_BackBar_12"],[3,2,-3.4,1.562,-1.03,0.05,0.165,0.05,104,"Frasco_Padrao_DocePele_Perfume_BackBar_4"],[3,0,-3.322,1.447,-0.2,0.015,0.006,2.96,2,"Fita_LED_Sob_Prateleira"],[3,0,-3.297,1.465,-0.2,0.006,0.03,3.0,3,"Friso_Latao_Frontal"],[3,0,-3.394,1.465,-0.2,0.188,0.03,3.0,68,"Prateleira_MDF_Laca_Rosa_e30"],[3,2,-2.55,1.528,1.425,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,-2.55,1.495,1.26,0.03,0.1,0.03,55,"Frasco_Padrao_DocePele_30ml"],[3,2,-2.55,1.495,0.93,0.03,0.1,0.03,56,"Frasco_Padrao_DocePele_30ml"],[3,2,-2.55,1.528,0.765,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,2,-2.55,1.495,0.6,0.03,0.1,0.03,52,"Frasco_Padrao_DocePele_30ml"],[3,2,-2.55,1.495,0.27,0.03,0.1,0.03,53,"Frasco_Padrao_DocePele_30ml"],[3,2,-2.55,1.528,0.105,0.05,0.165,0.05,54,"Frasco_Padrao_DocePele_100ml"],[3,2,-2.55,1.495,-0.06,0.03,0.1,0.03,55,"Frasco_Padrao_DocePele_30ml"],[3,2,-2.55,1.495,-0.39,0.03,0.1,0.03,56,"Frasco_Padrao_DocePele_30ml"],[3,2,-2.55,1.528,-0.555,0.05,0.165,0.05,51,"Frasco_Padrao_DocePele_100ml"],[3,2,-2.55,1.495,-0.72,0.03,0.1,0.03,52,"Frasco_Padrao_DocePele_30ml"],[3,2,-2.55,1.528,1.095,0.05,0.165,0.05,107,"Frasco_Padrao_DocePele_Provador_Prateleira_12"],[3,2,-2.55,1.528,0.435,0.05,0.165,0.05,108,"Frasco_Padrao_DocePele_Provador_Prateleira_8"],[3,2,-2.55,1.528,-0.225,0.05,0.165,0.05,109,"Frasco_Padrao_DocePele_Provador_Prateleira_4"],[3,2,-2.1,0.83,-1.78,0.07,0.07,0.07,3,"Campainha_Latao_Cupula"],[3,0,-2.1,0.805,-1.78,0.08,0.01,0.08,3,"Campainha_Latao_Base"],[3,2,-2.14,0.968,-1.05,0.128,0.015,0.128,3,"Tampa_Latao_Pote"],[3,0,-2.14,0.865,-1.05,0.108,0.12,0.108,30,"Granulado_Interno"],[3,2,-2.14,0.88,-1.05,0.12,0.16,0.12,110,"Pote_Vidro_Granulado"],[3,0,-2.086,1.135,2.008,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_9"],[3,0,-2.097,1.135,2.003,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_8"],[3,0,-2.109,1.135,2.005,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_7"],[3,0,-2.117,1.135,2.013,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_6"],[3,0,-2.117,1.135,2.027,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_5"],[3,0,-2.109,1.135,2.035,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_4"],[3,0,-2.097,1.135,2.037,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_3"],[3,0,-2.086,1.135,2.032,0.012,0.15,0.003,111,"Papel_Olfativo_Picole_2"],[3,0,-2.082,1.135,2.02,0.012,0.15,0.004,111,"Papel_Olfativo_Picole_1"],[3,0,-2.1,1.085,2.02,0.07,0.09,0.07,3,"Copo_Latao_Papel_Olfativo"],[3,0,-2.22,1.215,1.87,0.08,0.1,0.08,38,"Soft_Perfume_Espiral_Rosa"],[3,5,-2.22,1.115,1.87,0.064,0.1,0.064,61,"Mini_Casquinha_Waffle"],[3,2,-2.22,1.083,1.87,0.068,0.045,0.068,3,"Aro_Suporte_Casquinha_Latao"],[3,0,-2.21,1.058,1.943,0.2,0.005,0.006,3,"Grelha_6"],[3,0,-2.21,1.058,1.915,0.2,0.005,0.006,3,"Grelha_5"],[3,0,-2.21,1.058,1.887,0.2,0.005,0.006,3,"Grelha_4"],[3,0,-2.21,1.058,1.859,0.2,0.005,0.006,3,"Grelha_3"],[3,0,-2.21,1.058,1.831,0.2,0.005,0.006,3,"Grelha_2"],[3,0,-2.21,1.058,1.803,0.2,0.005,0.006,3,"Grelha_1"],[3,0,-2.21,1.048,1.87,0.22,0.015,0.16,3,"Bandeja_Pingadeira_Latao"],[3,0,-2.32,1.587,1.87,0.044,0.044,0.044,4,"Manopla_Alavanca_Menta"],[3,0,-2.3,1.51,1.87,0.056,0.144,0.016,3,"Alavanca_Latao"],[3,0,-2.22,1.36,1.87,0.044,0.08,0.044,3,"Bico_Estrela_Latao"],[3,0,-2.305,1.42,1.87,0.23,0.04,0.04,3,"Braco_Bico_Latao"],[3,1,-2.5,1.63,1.87,0.09,0.09,0.09,45,"Bola_Topo_Rosa_Perolada"],[3,2,-2.5,1.52,1.87,0.16,0.16,0.16,3,"Cupula_Topo_Latao_D160"],[3,0,-2.5,1.31,1.87,0.16,0.42,0.16,3,"Coluna_Torneira_Latao"],[3,0,-2.5,1.1,1.87,0.25,0.01,0.31,3,"Friso_Latao_Plinto"],[3,0,-2.5,1.07,1.87,0.24,0.06,0.3,68,"Base_Plinto_MDF_Laca_Rosa"],[3,0,-1.99,0.596,0.686,0.01,0.065,0.067,3,"Letra_D_grau_Latao_2"],[3,0,-1.99,0.548,0.558,0.01,0.153,0.155,3,"Letra_D_grau_Latao_1"],[3,4,-1.994,0.55,0.6,0.016,0.36,0.36,3,"Aro_Latao_D344"],[3,4,-2.008,0.55,0.6,0.025,0.36,0.36,4,"Disco_MDF_Laca_Menta_D360_e25"],[3,0,-1.905,0.22,1.95,0.21,0.02,0.02,3,"Suporte_Apoio_Pes_5"],[3,0,-1.905,0.22,1.1,0.21,0.02,0.02,3,"Suporte_Apoio_Pes_4"],[3,0,-1.905,0.22,0.2,0.21,0.02,0.02,3,"Suporte_Apoio_Pes_3"],[3,0,-1.905,0.22,-0.75,0.21,0.02,0.02,3,"Suporte_Apoio_Pes_2"],[3,0,-1.905,0.22,-1.7,0.21,0.02,0.02,3,"Suporte_Apoio_Pes_1"],[3,3,-1.8,0.22,0.125,0.044,0.044,3.75,3,"Apoio_de_Pes_Tubo_Latao_D44"],[3,0,-2.008,0.99,0.6,0.015,0.01,2.96,2,"Fita_LED_Sob_Tampo_Ilumina_Ripado"],[3,0,-1.955,0.8,-1.4,0.014,0.014,1.0,3,"Friso_Latao_Topo_Babado_Caixa"],[3,0,-1.955,1.04,0.6,0.014,0.014,3.0,3,"Friso_Latao_Topo_Babado_Balcao"],[3,0,-1.97,0.718,-1.0,0.015,0.165,0.2,68,"Gomo_Caixa_5"],[3,0,-1.97,0.718,-1.2,0.015,0.165,0.2,4,"Gomo_Caixa_4"],[3,0,-1.97,0.718,-1.4,0.015,0.165,0.2,68,"Gomo_Caixa_3"],[3,0,-1.97,0.718,-1.6,0.015,0.165,0.2,4,"Gomo_Caixa_2"],[3,0,-1.97,0.718,-1.8,0.015,0.165,0.2,68,"Gomo_Caixa_1"],[3,0,-1.97,0.953,2.0,0.015,0.175,0.2,68,"Gomo_Balcao_15"],[3,0,-1.97,0.953,1.8,0.015,0.175,0.2,4,"Gomo_Balcao_14"],[3,0,-1.97,0.953,1.6,0.015,0.175,0.2,68,"Gomo_Balcao_13"],[3,0,-1.97,0.953,1.4,0.015,0.175,0.2,4,"Gomo_Balcao_12"],[3,0,-1.97,0.953,1.2,0.015,0.175,0.2,68,"Gomo_Balcao_11"],[3,0,-1.97,0.953,1.0,0.015,0.175,0.2,4,"Gomo_Balcao_10"],[3,0,-1.97,0.953,0.8,0.015,0.175,0.2,68,"Gomo_Balcao_9"],[3,0,-1.97,0.953,0.6,0.015,0.175,0.2,4,"Gomo_Balcao_8"],[3,0,-1.97,0.953,0.4,0.015,0.175,0.2,68,"Gomo_Balcao_7"],[3,0,-1.97,0.953,0.2,0.015,0.175,0.2,4,"Gomo_Balcao_6"],[3,0,-1.97,0.953,0.0,0.015,0.175,0.2,68,"Gomo_Balcao_5"],[3,0,-1.97,0.953,-0.2,0.015,0.175,0.2,4,"Gomo_Balcao_4"],[3,0,-1.97,0.953,-0.4,0.015,0.175,0.2,68,"Gomo_Balcao_3"],[3,0,-1.97,0.953,-0.6,0.015,0.175,0.2,4,"Gomo_Balcao_2"],[3,0,-1.97,0.953,-0.8,0.015,0.175,0.2,68,"Gomo_Balcao_1"],[3,0,-2.212,1.2,1.52,0.004,0.04,0.06,112,"Etiqueta_Doce_de_Leite_60x40"],[3,0,-2.216,1.16,1.52,0.004,0.08,0.004,3,"Pino_Latao_Doce_de_Leite"],[3,0,-2.212,1.2,1.265,0.004,0.04,0.06,112,"Etiqueta_Amora_60x40"],[3,0,-2.216,1.16,1.265,0.004,0.08,0.004,3,"Pino_Latao_Amora"],[3,0,-2.212,1.2,1.01,0.004,0.04,0.06,112,"Etiqueta_Pistache_60x40"],[3,0,-2.216,1.16,1.01,0.004,0.08,0.004,3,"Pino_Latao_Pistache"],[3,0,-2.212,1.2,0.755,0.004,0.04,0.06,112,"Etiqueta_Azul_Ceu_60x40"],[3,0,-2.216,1.16,0.755,0.004,0.08,0.004,3,"Pino_Latao_Azul_Ceu"],[3,0,-2.212,1.2,0.5,0.004,0.04,0.06,112,"Etiqueta_Framboesa_60x40"],[3,0,-2.216,1.16,0.5,0.004,0.08,0.004,3,"Pino_Latao_Framboesa"],[3,0,-2.212,1.2,0.245,0.004,0.04,0.06,112,"Etiqueta_Rosa_60x40"],[3,0,-2.216,1.16,0.245,0.004,0.08,0.004,3,"Pino_Latao_Rosa"],[3,0,-2.212,1.2,-0.01,0.004,0.04,0.06,112,"Etiqueta_Lavanda_60x40"],[3,0,-2.216,1.16,-0.01,0.004,0.08,0.004,3,"Pino_Latao_Lavanda"],[3,0,-2.212,1.2,-0.265,0.004,0.04,0.06,112,"Etiqueta_Caramelo_60x40"],[3,0,-2.216,1.16,-0.265,0.004,0.08,0.004,3,"Pino_Latao_Caramelo"],[3,0,-2.212,1.2,-0.52,0.004,0.04,0.06,112,"Etiqueta_Baunilha_60x40"],[3,0,-2.216,1.16,-0.52,0.004,0.08,0.004,3,"Pino_Latao_Baunilha"],[3,2,-2.35,1.248,1.52,0.05,0.165,0.05,113,"Frasco_Padrao_DocePele_Frasco_Provador_Doce_de_Leite"],[3,2,-2.35,1.248,1.265,0.05,0.165,0.05,114,"Frasco_Padrao_DocePele_Frasco_Provador_Amora"],[3,2,-2.35,1.248,1.01,0.05,0.165,0.05,115,"Frasco_Padrao_DocePele_Frasco_Provador_Pistache"],[3,2,-2.35,1.248,0.755,0.05,0.165,0.05,116,"Frasco_Padrao_DocePele_Frasco_Provador_Azul_Ceu"],[3,2,-2.35,1.248,0.5,0.05,0.165,0.05,117,"Frasco_Padrao_DocePele_Frasco_Provador_Framboesa"],[3,2,-2.35,1.248,0.245,0.05,0.165,0.05,118,"Frasco_Padrao_DocePele_Frasco_Provador_Rosa"],[3,2,-2.35,1.248,-0.01,0.05,0.165,0.05,119,"Frasco_Padrao_DocePele_Frasco_Provador_Lavanda"],[3,2,-2.35,1.248,-0.265,0.05,0.165,0.05,120,"Frasco_Padrao_DocePele_Frasco_Provador_Caramelo"],[3,2,-2.35,1.248,-0.52,0.05,0.165,0.05,121,"Frasco_Padrao_DocePele_Frasco_Provador_Baunilha"],[3,0,-2.631,1.043,0.42,0.028,0.006,2.44,3,"Trilho_Latao_Portas"],[3,0,-2.625,1.23,1.0,0.006,0.37,1.26,110,"Porta_Correr_Vidro_Traseira_2"],[3,0,-2.637,1.23,-0.16,0.006,0.37,1.26,110,"Porta_Correr_Vidro_Traseira_1"],[3,0,-2.468,1.413,0.42,0.015,0.01,2.4,2,"Fita_LED_Interna_Vitrine"],[3,0,-2.447,1.433,0.42,0.006,0.025,2.46,3,"Friso_Latao_Prateleira"],[3,0,-2.555,1.433,0.42,0.21,0.025,2.46,68,"Prateleira_Superior_MDF_Laca_Rosa_e25"],[3,0,-2.0,1.047,0.42,0.014,0.014,2.44,3,"Rodizio_Latao_Base_Vidro"],[3,0,-2.46,1.237,1.636,0.04,0.394,0.012,3,"Moldura_Latao_Arco_Norte"],[3,0,-2.006,1.237,1.636,0.04,0.394,0.012,3,"Moldura_Latao_Arco_Norte"],[3,0,-2.233,1.414,1.636,0.414,0.04,0.012,3,"Moldura_Latao_Arco_Norte"],[3,0,-2.46,1.237,-0.796,0.04,0.394,0.012,3,"Moldura_Latao_Arco_Sul"],[3,0,-2.006,1.237,-0.796,0.04,0.394,0.012,3,"Moldura_Latao_Arco_Sul"],[3,0,-2.233,1.414,-0.796,0.414,0.04,0.012,3,"Moldura_Latao_Arco_Sul"],[3,0,-2.32,1.23,1.636,0.64,0.38,0.008,110,"Vidro_Lateral_Norte_8mm"],[3,0,-2.32,1.23,-0.796,0.64,0.38,0.008,110,"Vidro_Lateral_Sul_8mm"],[3,0,-2.236,1.234,0.42,0.488,0.388,2.44,110,"Vidro_Curvo_Frontal_8mm_L2440"],[3,0,-3.491,2.413,-0.2,0.018,0.025,3.4,3,"Revest_Filete_Latao_Arremate"],[3,0,-3.494,1.2,-0.2,0.012,2.4,3.4,69,"Revest_Parede_Ceramica_Metro_Menta_h240"],[3,0,-2.035,0.525,2.07,0.03,0.95,0.03,68,"Ripa_Balcao_050"],[3,0,-2.035,0.525,2.01,0.03,0.95,0.03,68,"Ripa_Balcao_049"],[3,0,-2.035,0.525,1.95,0.03,0.95,0.03,68,"Ripa_Balcao_048"],[3,0,-2.035,0.525,1.89,0.03,0.95,0.03,68,"Ripa_Balcao_047"],[3,0,-2.035,0.525,1.83,0.03,0.95,0.03,68,"Ripa_Balcao_046"],[3,0,-2.035,0.525,1.77,0.03,0.95,0.03,68,"Ripa_Balcao_045"],[3,0,-2.035,0.525,1.71,0.03,0.95,0.03,68,"Ripa_Balcao_044"],[3,0,-2.035,0.525,1.65,0.03,0.95,0.03,68,"Ripa_Balcao_043"],[3,0,-2.035,0.525,1.59,0.03,0.95,0.03,68,"Ripa_Balcao_042"],[3,0,-2.035,0.525,1.53,0.03,0.95,0.03,68,"Ripa_Balcao_041"],[3,0,-2.035,0.525,1.47,0.03,0.95,0.03,68,"Ripa_Balcao_040"],[3,0,-2.035,0.525,1.41,0.03,0.95,0.03,68,"Ripa_Balcao_039"],[3,0,-2.035,0.525,1.35,0.03,0.95,0.03,68,"Ripa_Balcao_038"],[3,0,-2.035,0.525,1.29,0.03,0.95,0.03,68,"Ripa_Balcao_037"],[3,0,-2.035,0.525,1.23,0.03,0.95,0.03,68,"Ripa_Balcao_036"],[3,0,-2.035,0.525,1.17,0.03,0.95,0.03,68,"Ripa_Balcao_035"],[3,0,-2.035,0.525,1.11,0.03,0.95,0.03,68,"Ripa_Balcao_034"],[3,0,-2.035,0.525,1.05,0.03,0.95,0.03,68,"Ripa_Balcao_033"],[3,0,-2.035,0.525,0.99,0.03,0.95,0.03,68,"Ripa_Balcao_032"],[3,0,-2.035,0.525,0.93,0.03,0.95,0.03,68,"Ripa_Balcao_031"],[3,0,-2.035,0.525,0.87,0.03,0.95,0.03,68,"Ripa_Balcao_030"],[3,0,-2.035,0.525,0.81,0.03,0.95,0.03,68,"Ripa_Balcao_029"],[3,0,-2.035,0.525,0.75,0.03,0.95,0.03,68,"Ripa_Balcao_028"],[3,0,-2.035,0.525,0.69,0.03,0.95,0.03,68,"Ripa_Balcao_027"],[3,0,-2.035,0.525,0.63,0.03,0.95,0.03,68,"Ripa_Balcao_026"],[3,0,-2.035,0.525,0.57,0.03,0.95,0.03,68,"Ripa_Balcao_025"],[3,0,-2.035,0.525,0.51,0.03,0.95,0.03,68,"Ripa_Balcao_024"],[3,0,-2.035,0.525,0.45,0.03,0.95,0.03,68,"Ripa_Balcao_023"],[3,0,-2.035,0.525,0.39,0.03,0.95,0.03,68,"Ripa_Balcao_022"],[3,0,-2.035,0.525,0.33,0.03,0.95,0.03,68,"Ripa_Balcao_021"],[3,0,-2.035,0.525,0.27,0.03,0.95,0.03,68,"Ripa_Balcao_020"],[3,0,-2.035,0.525,0.21,0.03,0.95,0.03,68,"Ripa_Balcao_019"],[3,0,-2.035,0.525,0.15,0.03,0.95,0.03,68,"Ripa_Balcao_018"],[3,0,-2.035,0.525,0.09,0.03,0.95,0.03,68,"Ripa_Balcao_017"],[3,0,-2.035,0.525,0.03,0.03,0.95,0.03,68,"Ripa_Balcao_016"],[3,0,-2.035,0.525,-0.03,0.03,0.95,0.03,68,"Ripa_Balcao_015"],[3,0,-2.035,0.525,-0.09,0.03,0.95,0.03,68,"Ripa_Balcao_014"],[3,0,-2.035,0.525,-0.15,0.03,0.95,0.03,68,"Ripa_Balcao_013"],[3,0,-2.035,0.525,-0.21,0.03,0.95,0.03,68,"Ripa_Balcao_012"],[3,0,-2.035,0.525,-0.27,0.03,0.95,0.03,68,"Ripa_Balcao_011"],[3,0,-2.035,0.525,-0.33,0.03,0.95,0.03,68,"Ripa_Balcao_010"],[3,0,-2.035,0.525,-0.39,0.03,0.95,0.03,68,"Ripa_Balcao_009"],[3,0,-2.035,0.525,-0.45,0.03,0.95,0.03,68,"Ripa_Balcao_008"],[3,0,-2.035,0.525,-0.51,0.03,0.95,0.03,68,"Ripa_Balcao_007"],[3,0,-2.035,0.525,-0.57,0.03,0.95,0.03,68,"Ripa_Balcao_006"],[3,0,-2.035,0.525,-0.63,0.03,0.95,0.03,68,"Ripa_Balcao_005"],[3,0,-2.035,0.525,-0.69,0.03,0.95,0.03,68,"Ripa_Balcao_004"],[3,0,-2.035,0.525,-0.75,0.03,0.95,0.03,68,"Ripa_Balcao_003"],[3,0,-2.035,0.525,-0.81,0.03,0.95,0.03,68,"Ripa_Balcao_002"],[3,0,-2.035,0.525,-0.87,0.03,0.95,0.03,68,"Ripa_Balcao_001"],[3,0,-2.035,0.405,-0.965,0.03,0.71,0.03,68,"Ripa_Caixa_016"],[3,0,-2.035,0.405,-1.025,0.03,0.71,0.03,68,"Ripa_Caixa_015"],[3,0,-2.035,0.405,-1.085,0.03,0.71,0.03,68,"Ripa_Caixa_014"],[3,0,-2.035,0.405,-1.145,0.03,0.71,0.03,68,"Ripa_Caixa_013"],[3,0,-2.035,0.405,-1.205,0.03,0.71,0.03,68,"Ripa_Caixa_012"],[3,0,-2.035,0.405,-1.265,0.03,0.71,0.03,68,"Ripa_Caixa_011"],[3,0,-2.035,0.405,-1.325,0.03,0.71,0.03,68,"Ripa_Caixa_010"],[3,0,-2.035,0.405,-1.385,0.03,0.71,0.03,68,"Ripa_Caixa_009"],[3,0,-2.035,0.405,-1.445,0.03,0.71,0.03,68,"Ripa_Caixa_008"],[3,0,-2.035,0.405,-1.505,0.03,0.71,0.03,68,"Ripa_Caixa_007"],[3,0,-2.035,0.405,-1.565,0.03,0.71,0.03,68,"Ripa_Caixa_006"],[3,0,-2.035,0.405,-1.625,0.03,0.71,0.03,68,"Ripa_Caixa_005"],[3,0,-2.035,0.405,-1.685,0.03,0.71,0.03,68,"Ripa_Caixa_004"],[3,0,-2.035,0.405,-1.745,0.03,0.71,0.03,68,"Ripa_Caixa_003"],[3,0,-2.035,0.405,-1.805,0.03,0.71,0.03,68,"Ripa_Caixa_002"],[3,0,-2.035,0.405,-1.865,0.03,0.71,0.03,68,"Ripa_Caixa_001"],[3,0,-2.03,0.025,0.1,0.04,0.05,4.0,3,"Balcao_Rodape_Latao_h50"],[3,0,-2.375,0.83,-1.4,0.35,0.06,0.4,122,"Caixa_PDV_Terminal"],[3,0,-2.33,0.78,-1.4,0.7,0.04,1.0,71,"Caixa_PNE_Tampo_Quartzo_h80"],[3,0,-2.35,0.38,-1.4,0.6,0.76,1.0,68,"Caixa_PNE_Corpo_MDF_60x100x76"],[3,0,-2.33,1.02,0.6,0.7,0.04,3.0,71,"Balcao_Tampo_Quartzo_70x300_e40"],[3,0,-2.35,0.5,0.6,0.6,1.0,3.0,68,"Balcao_Corpo_MDF_60x300x100"],[3,1,-1.91,1.05,-3.05,0.2,0.1,0.2,95,"Vitrine_Frasco_Bola_5"],[3,0,-1.91,0.98,-3.05,0.2,0.04,0.36,70,"Vitrine_Cuba_5"],[3,1,-2.225,1.05,-3.05,0.2,0.1,0.2,96,"Vitrine_Frasco_Bola_4"],[3,0,-2.225,0.98,-3.05,0.2,0.04,0.36,70,"Vitrine_Cuba_4"],[3,1,-2.54,1.05,-3.05,0.2,0.1,0.2,98,"Vitrine_Frasco_Bola_3"],[3,0,-2.54,0.98,-3.05,0.2,0.04,0.36,70,"Vitrine_Cuba_3"],[3,1,-2.855,1.05,-3.05,0.2,0.1,0.2,99,"Vitrine_Frasco_Bola_2"],[3,0,-2.855,0.98,-3.05,0.2,0.04,0.36,70,"Vitrine_Cuba_2"],[3,1,-3.17,1.05,-3.05,0.2,0.1,0.2,79,"Vitrine_Frasco_Bola_1"],[3,0,-3.17,0.98,-3.05,0.2,0.04,0.36,70,"Vitrine_Cuba_1"],[3,0,-2.804,2.349,-2.66,0.069,0.083,0.02,27,"Letra_9"],[3,0,-2.718,2.349,-2.66,0.077,0.083,0.02,27,"Letra_8"],[3,0,-2.64,2.357,-2.66,0.058,0.101,0.02,27,"Letra_7"],[3,0,-2.555,2.349,-2.66,0.097,0.081,0.02,27,"Letra_6"],[3,0,-2.457,2.349,-2.66,0.077,0.083,0.02,27,"Letra_5"],[3,0,-2.372,2.349,-2.66,0.068,0.083,0.02,27,"Letra_4"],[3,0,-2.287,2.349,-2.66,0.077,0.083,0.02,27,"Letra_3"],[3,0,-2.204,2.349,-2.66,0.071,0.081,0.02,27,"Letra_2"],[3,0,-2.109,2.33,-2.66,0.094,0.12,0.02,27,"Letra_1"],[3,0,-1.75,1.825,-2.63,0.008,0.01,0.04,3,"Gancho_Dir_3"],[3,0,-1.75,1.525,-2.63,0.008,0.01,0.04,3,"Gancho_Dir_2"],[3,0,-1.75,1.225,-2.63,0.008,0.01,0.04,3,"Gancho_Dir_1"],[3,0,-1.75,1.5,-2.665,0.016,1.1,0.03,3,"Trilho_Vertical_Latao_Dir"],[3,0,-3.15,1.825,-2.63,0.008,0.01,0.04,3,"Gancho_Esq_3"],[3,0,-3.15,1.525,-2.63,0.008,0.01,0.04,3,"Gancho_Esq_2"],[3,0,-3.15,1.225,-2.63,0.008,0.01,0.04,3,"Gancho_Esq_1"],[3,0,-3.15,1.5,-2.665,0.016,1.1,0.03,3,"Trilho_Vertical_Latao_Esq"],[3,0,-2.45,1.944,-2.65,0.252,0.173,0.028,40,"Neon_Laco_de_Presente"],[3,0,-2.45,0.91,-2.478,1.0,0.01,0.005,3,"Friso_Latao_Frente_Nicho"],[3,0,-2.45,1.677,-2.502,0.94,0.006,0.015,2,"Fita_LED_Prateleira_z168"],[3,0,-2.45,1.684,-2.578,0.964,0.008,0.175,110,"Prateleira_Vidro_8mm_z168"],[3,0,-2.45,1.297,-2.502,0.94,0.006,0.015,2,"Fita_LED_Prateleira_z130"],[3,0,-2.45,1.304,-2.578,0.964,0.008,0.175,110,"Prateleira_Vidro_8mm_z130"],[3,0,-2.45,1.95,-2.572,1.0,0.5,0.185,24,"Topo_Arco_MDF_e18"],[3,0,-1.959,1.305,-2.572,0.018,0.79,0.185,24,"Lateral_Dir_e18"],[3,0,-2.941,1.305,-2.572,0.018,0.79,0.185,24,"Lateral_Esq_e18"],[3,0,-2.45,1.555,-2.672,1.0,1.29,0.015,69,"Fundo_Ceramica_Metro_Menta"],[3,0,-2.45,0.895,-2.545,1.04,0.03,0.27,24,"Tampo_MDF_Laca_Baunilha_e30"],[3,1,-2.4,0.7,-2.412,0.036,0.036,0.036,3,"Puxador_Bola_Latao_2"],[3,1,-2.5,0.7,-2.412,0.036,0.036,0.036,3,"Puxador_Bola_Latao_1"],[3,0,-2.45,0.465,-2.429,0.004,0.79,0.002,24,"Friso_Divisao_Portas"],[3,0,-2.45,0.465,-2.555,1.0,0.83,0.25,68,"Corpo_Gabinete"],[3,0,-2.45,0.025,-2.57,0.94,0.05,0.22,3,"Rodape_Latao_Recuado"],[3,0,-2.301,1.536,-2.933,0.051,0.055,0.012,33,"Granulado_Flutuante"],[3,0,-2.05,2.079,-2.953,0.038,0.062,0.012,33,"Granulado_Flutuante"],[3,0,-2.059,1.574,-3.04,0.043,0.06,0.012,30,"Granulado_Flutuante"],[3,0,-2.82,1.698,-2.984,0.057,0.049,0.012,32,"Granulado_Flutuante"],[3,0,-2.948,1.642,-3.04,0.062,0.026,0.012,30,"Granulado_Flutuante"],[3,0,-2.137,1.692,-3.063,0.058,0.047,0.012,33,"Granulado_Flutuante"],[3,0,-2.679,2.191,-3.101,0.057,0.05,0.012,30,"Granulado_Flutuante"],[3,0,-1.909,2.152,-3.166,0.029,0.062,0.012,32,"Granulado_Flutuante"],[3,0,-2.57,2.353,-3.174,0.052,0.055,0.012,33,"Granulado_Flutuante"],[3,0,-2.413,2.268,-3.134,0.059,0.046,0.012,32,"Granulado_Flutuante"],[3,0,-2.062,1.551,-3.081,0.062,0.04,0.012,30,"Granulado_Flutuante"],[3,0,-2.516,1.484,-2.981,0.033,0.062,0.012,32,"Granulado_Flutuante"],[3,0,-2.47,2.031,-3.159,0.051,0.056,0.012,33,"Granulado_Flutuante"],[3,0,-2.442,1.996,-2.985,0.062,0.027,0.012,32,"Granulado_Flutuante"],[3,0,-1.942,2.12,-3.045,0.033,0.062,0.012,33,"Granulado_Flutuante"],[3,0,-2.373,1.575,-3.036,0.048,0.058,0.012,30,"Granulado_Flutuante"],[3,0,-2.091,1.728,-3.032,0.061,0.041,0.012,29,"Granulado_Flutuante"],[3,0,-2.064,2.193,-3.113,0.055,0.052,0.012,32,"Granulado_Flutuante"],[3,0,-2.773,2.209,-3.174,0.026,0.062,0.012,31,"Granulado_Flutuante"],[3,0,-2.433,2.045,-3.178,0.056,0.051,0.012,33,"Granulado_Flutuante"],[3,0,-2.731,2.367,-2.983,0.02,0.06,0.012,29,"Granulado_Flutuante"],[3,0,-2.224,2.356,-3.011,0.061,0.021,0.012,33,"Granulado_Flutuante"],[3,0,-2.361,1.754,-2.938,0.061,0.022,0.012,30,"Granulado_Flutuante"],[3,0,-1.883,2.232,-2.985,0.053,0.055,0.012,31,"Granulado_Flutuante"],[3,0,-2.414,1.391,-3.039,0.046,0.059,0.012,32,"Granulado_Flutuante"],[3,0,-2.332,1.719,-2.931,0.043,0.06,0.012,29,"Granulado_Flutuante"],[3,0,-2.144,2.349,-3.143,0.062,0.027,0.012,30,"Granulado_Flutuante"],[3,0,-1.835,1.893,-3.07,0.061,0.042,0.012,33,"Granulado_Flutuante"],[3,0,-3.007,1.702,-3.015,0.061,0.021,0.012,33,"Granulado_Flutuante"],[3,0,-2.863,2.193,-3.0,0.022,0.061,0.012,29,"Granulado_Flutuante"],[3,0,-2.45,2.1,-3.45,1.542,0.164,0.005,3,"Fio_Inferior"],[3,0,-2.45,2.45,-3.45,1.202,0.204,0.005,3,"Fio_Superior"],[3,0,-1.95,3.498,-2.88,0.008,3.005,0.008,3,"Cabo_Latao_Baunilha"],[3,0,-1.95,1.98,-2.88,0.07,0.03,0.07,3,"Canopla_Latao_Baunilha"],[3,1,-1.95,1.85,-2.88,0.25,0.25,0.25,64,"Globo_Opalina_Baunilha"],[3,0,-2.45,3.683,-2.88,0.008,2.635,0.008,3,"Cabo_Latao_Menta"],[3,0,-2.45,2.35,-2.88,0.07,0.03,0.07,3,"Canopla_Latao_Menta"],[3,1,-2.45,2.22,-2.88,0.25,0.25,0.25,63,"Globo_Opalina_Menta"],[3,0,-2.95,3.547,-2.88,0.008,2.905,0.008,3,"Cabo_Latao_Rosa"],[3,0,-2.95,2.08,-2.88,0.07,0.03,0.07,3,"Canopla_Latao_Rosa"],[3,1,-2.95,1.95,-2.88,0.25,0.25,0.25,62,"Globo_Opalina_Rosa"],[3,0,-1.85,1.94,-3.232,0.34,2.002,0.697,123,"Feixe_Luz_Colorido_Baunilha"],[3,0,-1.85,2.99,-3.455,0.012,0.02,0.03,3,"Haste_Spot_Baunilha"],[3,0,-1.85,2.979,-3.426,0.064,0.13,0.085,3,"Spot_Latao_D64_Baunilha"],[3,0,-2.25,1.94,-3.232,0.34,2.002,0.697,124,"Feixe_Luz_Colorido_Lavanda"],[3,0,-2.25,2.99,-3.455,0.012,0.02,0.03,3,"Haste_Spot_Lavanda"],[3,0,-2.25,2.979,-3.426,0.064,0.13,0.085,3,"Spot_Latao_D64_Lavanda"],[3,0,-2.65,1.94,-3.232,0.34,2.002,0.697,125,"Feixe_Luz_Colorido_Menta"],[3,0,-2.65,2.99,-3.455,0.012,0.02,0.03,3,"Haste_Spot_Menta"],[3,0,-2.65,2.979,-3.426,0.064,0.13,0.085,3,"Spot_Latao_D64_Menta"],[3,0,-3.05,1.94,-3.232,0.34,2.002,0.697,126,"Feixe_Luz_Colorido_Rosa"],[3,0,-3.05,2.99,-3.455,0.012,0.02,0.03,3,"Haste_Spot_Rosa"],[3,0,-3.05,2.979,-3.426,0.064,0.13,0.085,3,"Spot_Latao_D64_Rosa"],[3,0,-2.45,3.015,-3.465,1.6,0.03,0.03,3,"Trilho_Eletrificado_Latao"],[3,2,-1.95,1.257,-2.79,0.054,0.182,0.054,127,"Frasco_Padrao_DocePele_Perfume_Heroi_Lavanda"],[3,2,-2.45,1.357,-2.79,0.068,0.223,0.068,128,"Frasco_Padrao_DocePele_Perfume_Heroi_Rosa"],[3,2,-2.95,1.208,-2.79,0.05,0.165,0.05,129,"Frasco_Padrao_DocePele_Perfume_Heroi_Menta"],[3,0,-2.45,0.963,-3.368,1.84,0.006,0.015,26,"Fita_LED_Rosa_Borda_Tampo"],[3,2,-1.95,1.163,-2.79,0.116,0.006,0.116,3,"Tampa_Latao_Pedestal_Lavanda"],[3,2,-1.95,1.06,-2.79,0.11,0.2,0.11,130,"Pedestal_Luminoso_110x110_h200"],[3,2,-2.45,1.243,-2.79,0.116,0.006,0.116,3,"Tampa_Latao_Pedestal_Rosa"],[3,2,-2.45,1.1,-2.79,0.11,0.28,0.11,130,"Pedestal_Luminoso_110x110_h280"],[3,2,-2.95,1.123,-2.79,0.116,0.006,0.116,3,"Tampa_Latao_Pedestal_Menta"],[3,2,-2.95,1.04,-2.79,0.11,0.16,0.11,130,"Pedestal_Luminoso_110x110_h160"],[3,0,-2.914,1.869,-2.725,0.049,1.138,0.016,131,"Neon_Arco_R480_Lavanda"],[3,0,-1.986,1.869,-2.725,0.049,1.138,0.016,131,"Neon_Arco_R480_Lavanda"],[3,0,-2.45,2.414,-2.725,0.878,0.049,0.016,131,"Neon_Arco_R480_Lavanda"],[3,0,-2.99,1.909,-2.725,0.057,1.218,0.016,39,"Neon_Arco_R560_Menta"],[3,0,-1.91,1.909,-2.725,0.057,1.218,0.016,39,"Neon_Arco_R560_Menta"],[3,0,-2.45,2.49,-2.725,1.022,0.057,0.016,39,"Neon_Arco_R560_Menta"],[3,0,-3.066,1.949,-2.725,0.065,1.298,0.016,132,"Neon_Arco_R640_Baunilha"],[3,0,-1.834,1.949,-2.725,0.065,1.298,0.016,132,"Neon_Arco_R640_Baunilha"],[3,0,-2.45,2.566,-2.725,1.166,0.065,0.016,132,"Neon_Arco_R640_Baunilha"],[3,0,-3.144,1.989,-2.725,0.069,1.378,0.016,133,"Neon_Arco_R720_Pessego"],[3,0,-1.756,1.989,-2.725,0.069,1.378,0.016,133,"Neon_Arco_R720_Pessego"],[3,0,-2.45,2.644,-2.725,1.318,0.069,0.016,133,"Neon_Arco_R720_Pessego"],[3,0,-3.222,2.029,-2.725,0.073,1.458,0.016,40,"Neon_Arco_R800_Rosa"],[3,0,-1.678,2.029,-2.725,0.073,1.458,0.016,40,"Neon_Arco_R800_Rosa"],[3,0,-2.45,2.722,-2.725,1.47,0.073,0.016,40,"Neon_Arco_R800_Rosa"],[3,0,-2.45,1.835,-2.706,0.84,1.07,0.012,134,"Painel_Backlight_Acrilico_Leitoso_Arco_R420"],[3,0,-2.45,1.425,-2.69,1.8,2.85,0.02,24,"Painel_Fundo_Arco_R900_Laca_Baunilha"],[3,0,-2.45,0.94,-3.05,1.86,0.04,0.66,71,"Vitrine_Tampo_Quartzo_e40"],[3,0,-2.45,0.46,-3.05,1.8,0.92,0.6,68,"Vitrine_Corpo_Laca_Rosa_180x60x92"],[0,0,-2.4,3.07,2.83,0.02,0.9,0.02,3,"Balaustre_Latao_13"],[0,0,-1.68,2.47,2.83,0.02,0.9,0.02,3,"Balaustre_Latao_10"],[0,0,-0.96,1.87,2.83,0.02,0.9,0.02,3,"Balaustre_Latao_7"],[0,0,-0.24,1.27,2.83,0.02,0.9,0.02,3,"Balaustre_Latao_4"],[0,0,0.48,0.67,2.83,0.02,0.9,0.02,3,"Balaustre_Latao_1"],[0,0,-1.165,2.55,2.83,3.456,2.89,0.04,3,"Corrimao_Latao_D40_Lado_Aberto"],[0,0,-2.885,3.01,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_15"],[0,0,-2.645,2.81,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_14"],[0,0,-2.405,2.61,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_13"],[0,0,-2.165,2.41,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_12"],[0,0,-1.925,2.21,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_11"],[0,0,-1.685,2.01,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_10"],[0,0,-1.445,1.81,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_9"],[0,0,-1.205,1.61,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_8"],[0,0,-0.965,1.41,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_7"],[0,0,-0.725,1.21,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_6"],[0,0,-0.485,1.01,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_5"],[0,0,-0.245,0.81,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_4"],[0,0,-0.005,0.61,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_3"],[0,0,0.235,0.41,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_2"],[0,0,0.475,0.21,3.15,0.25,0.02,0.7,5,"Piso_Freijo_e20_1"],[0,0,-1.2,1.6,3.15,3.6,3.2,0.7,135,"Escada_Reta_Lance_Unico_16_Espelhos_200_Piso_240_L70"],[0,0,-3.25,4.27,2.78,0.48,0.04,0.04,3,"Travessa_Superior_Latao"],[0,0,-3.25,3.75,2.78,0.48,1.0,0.03,135,"Folha_Chapa_Aco_Grafite_e30"],[0,0,-1.64,4.32,2.78,2.72,0.04,0.05,3,"GuardaCorpo_Rasgo_Escada_Corrimao_Latao"],[0,0,-0.34,3.75,3.15,0.04,1.1,0.7,135,"GuardaCorpo_Rasgo_Escada_Topo_Chapa_h110"],[0,0,-1.66,3.75,2.78,2.68,1.1,0.04,135,"GuardaCorpo_Rasgo_Escada_Chapa_h110"],[0,0,-1.425,3.075,2.5,4.15,0.25,2.0,135,"Laje_SteelDeck_A_com_Rasgo_Escada_Reta_264x70"],[0,0,2.075,3.075,2.5,2.85,0.25,2.0,135,"Laje_SteelDeck_B"],[0,0,-2.78,1.03,2.195,0.12,0.02,0.05,3,"Porta_Estoque_Terreo_Macaneta_Latao_Interna"],[0,0,-2.78,1.03,2.105,0.12,0.02,0.05,3,"Porta_Estoque_Terreo_Macaneta_Latao"],[0,0,-3.075,1.05,2.15,0.8,2.08,0.04,24,"Porta_Estoque_Terreo_Folha_80x210"],[0,0,-2.663,1.05,2.15,0.025,2.1,0.12,5,"Marco_Freijo_Porta_Estoque_Ombreira_Leste"],[0,0,-3.487,1.05,2.15,0.025,2.1,0.12,5,"Marco_Freijo_Porta_Estoque_Ombreira_Oeste"],[0,0,-3.075,2.525,2.15,0.85,0.85,0.1,6,"Drywall_Verga_Porta_Estoque_Terreo"],[0,0,-3.075,0.505,-1.92,0.81,0.99,0.04,68,"Portinhola_Corredor_Servico_80x100"],[0,0,0.7,1.05,2.875,0.04,2.08,0.75,6,"Porta_Camuflada_Folha_75x210"],[0,0,0.7,2.525,2.875,0.1,0.85,0.75,6,"Drywall_Verga_Porta_Camuflada"],[0,0,0.7,1.475,3.375,0.1,2.95,0.25,6,"Drywall_Selfie_Trecho2_e10"],[0,0,0.7,1.475,2.35,0.1,2.95,0.3,6,"Drywall_Selfie_Trecho1_e10"],[0,0,-0.95,1.475,2.15,3.4,2.95,0.1,6,"Drywall_Area_Interna_Frontal_e10"],[1,0,0.0,4.143,-3.32,3.0,0.015,0.36,3,"Filete_Latao_Inferior"],[1,0,0.0,4.35,-3.325,3.0,0.4,0.35,68,"Caixa_MDF_Laca_Rosa_Tampa_de_Inspecao"],[1,0,2.4,1.75,-3.585,1.2,2.8,0.01,92,"Vidro_Nicho_Casquinha_8mm"],[1,0,-2.45,1.875,-3.585,1.7,1.85,0.01,92,"Vidro_Vitrine_Sabores_8mm"],[1,0,1.806,1.812,-3.68,0.062,2.725,0.05,3,"Filete_Latao_Nicho_Casquinha"],[1,0,2.994,1.812,-3.68,0.062,2.725,0.05,3,"Filete_Latao_Nicho_Casquinha"],[1,0,2.4,3.144,-3.68,1.125,0.062,0.05,3,"Filete_Latao_Nicho_Casquinha"],[1,0,-3.281,1.887,-3.68,0.087,1.875,0.05,3,"Filete_Latao_Vitrine"],[1,0,-1.619,1.887,-3.68,0.087,1.875,0.05,3,"Filete_Latao_Vitrine"],[1,0,-2.45,2.781,-3.68,1.575,0.087,0.05,3,"Filete_Latao_Vitrine"],[1,0,-1.401,2.263,-3.68,0.147,3.625,0.05,3,"Filete_Latao_Portal"],[1,0,1.401,2.263,-3.68,0.147,3.625,0.05,3,"Filete_Latao_Portal"],[1,0,0.0,4.001,-3.68,2.655,0.147,0.05,3,"Filete_Latao_Portal"],[1,0,2.55,0.225,-3.67,2.2,0.45,0.04,68,"Rodape_Ripado_Laca_Rosa_Dir"],[1,0,-2.55,0.225,-3.67,2.2,0.45,0.04,68,"Rodape_Ripado_Laca_Rosa_Esq"],[1,0,0.0,4.595,-3.685,7.3,0.05,0.07,3,"Filete_Latao_Testeira"],[1,0,0.0,5.56,-3.675,7.3,1.88,0.05,136,"Testeira_Revestimento_Creme"],[1,0,-3.475,0.175,-3.575,0.35,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-3.475,0.65,-3.575,0.35,0.6,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-3.475,1.875,-3.575,0.35,1.85,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-3.475,2.975,-3.575,0.35,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-3.475,3.625,-3.575,0.35,0.95,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-3.475,5.3,-3.575,0.35,2.4,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-2.45,0.175,-3.575,1.7,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-2.45,0.65,-3.575,1.7,0.6,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-2.45,2.975,-3.575,1.7,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-2.45,3.625,-3.575,1.7,0.95,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-2.45,5.3,-3.575,1.7,2.4,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-1.55,0.175,-3.575,0.1,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-1.55,0.65,-3.575,0.1,0.6,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-1.55,1.875,-3.575,0.1,1.85,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-1.55,2.975,-3.575,0.1,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-1.55,3.625,-3.575,0.1,0.95,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,-1.55,5.3,-3.575,0.1,2.4,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,0.0,5.3,-3.575,3.0,2.4,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,1.65,0.175,-3.575,0.3,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,1.65,0.65,-3.575,0.3,0.6,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,1.65,1.875,-3.575,0.3,1.85,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,1.65,2.975,-3.575,0.3,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,1.65,3.625,-3.575,0.3,0.95,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,1.65,5.3,-3.575,0.3,2.4,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,2.4,0.175,-3.575,1.2,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,2.4,3.625,-3.575,1.2,0.95,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,2.4,5.3,-3.575,1.2,2.4,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,3.325,0.175,-3.575,0.65,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,3.325,0.65,-3.575,0.65,0.6,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,3.325,1.875,-3.575,0.65,1.85,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,3.325,2.975,-3.575,0.65,0.35,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,3.325,3.625,-3.575,0.65,0.95,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[1,0,3.325,5.3,-3.575,0.65,2.4,0.15,137,"Fachada_Parede_Drywall_Pintura_Rosa"],[0,0,0.0,6.475,0.0,7.0,0.05,7.0,138,"Forro_Gesso_Pintado"],[0,0,-1.375,-0.01,0.8,4.25,0.02,5.4,139,"Piso_Servico_Vinilico"],[0,0,0.0,-0.01,0.0,7.0,0.02,7.0,140,"Piso_Salao_Terrazzo"],[0,2,0.0,3.225,0.0,0.6,6.45,0.6,141,"Pilar_Existente_60x60"],[0,0,0.0,3.25,3.575,7.0,6.5,0.15,0,"Parede_Divisa_Fundo"],[0,0,3.575,3.25,0.075,0.15,6.5,7.15,0,"Parede_Divisa_Direita"],[0,0,-3.575,3.25,0.075,0.15,6.5,7.15,0,"Parede_Divisa_Esquerda"]]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+(function(){
+const LONA = document.getElementById('lona');
+if(!LONA || typeof THREE === 'undefined'){ return; }
+const D = JSON.parse(document.getElementById('dados-loja').textContent);
+const carregando = document.getElementById('carregando');
+
+const cena = new THREE.Scene();
+const FUNDO = 0xFBEEEB;
+cena.background = new THREE.Color(FUNDO);
+cena.fog = new THREE.Fog(FUNDO, 26, 70);
+const cam = new THREE.PerspectiveCamera(48, 1, .04, 220);
+const rend = new THREE.WebGLRenderer({canvas:LONA, antialias:true});
+rend.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+cena.add(new THREE.HemisphereLight(0xFFF6F2, 0xCFC3BA, .92));
+const L1 = new THREE.DirectionalLight(0xFFFBF6, 1.0); L1.position.set(7,13,-7); cena.add(L1);
+const L2 = new THREE.DirectionalLight(0xFFE9F0, .45); L2.position.set(-8,6,10); cena.add(L2);
+cena.add(new THREE.AmbientLight(0xffffff, .3));
+
+const G = [
+  new THREE.BoxGeometry(1,1,1),
+  new THREE.SphereGeometry(.5,14,10),
+  new THREE.CylinderGeometry(.5,.5,1,18),
+  new THREE.CylinderGeometry(.5,.5,1,18),
+  new THREE.CylinderGeometry(.5,.5,1,18),
+  new THREE.ConeGeometry(.5,1,18)
+];
+const ROT = [null,null,null,new THREE.Euler(Math.PI/2,0,0),new THREE.Euler(0,0,Math.PI/2),null];
+const VIDRO = /^(Parede_Divisa|Forro_Gesso|Piso_Corredor|Loja_Vizinha)/;
+
+const camadas = [];
+D.cam.forEach(n=>{ const g = new THREE.Group(); g.name = n; cena.add(g); camadas.push(g); });
+
+const info = [];
+const avulsos = [], baldes = new Map();
+D.pec.forEach((p,idx)=>{
+  const [c,f,x,y,z,sx,sy,sz,m,nome,a0,a1] = p;
+  info.push({c,nome,d:[sx,sz,sy]});
+  if(f>=6){ avulsos.push({idx,c,f,x,y,z,sx,sy,m,a0,a1}); return; }
+  const tr = VIDRO.test(nome) ? 1 : 0;
+  const k = c+'_'+f+'_'+m+'_'+tr;
+  if(!baldes.has(k)) baldes.set(k,{c,f,m,tr,it:[]});
+  baldes.get(k).it.push({idx,x,y,z,sx,sy,sz});
+});
+
+const cacheM = new Map();
+function material(m, tr){
+  const k = m+'_'+tr;
+  if(cacheM.has(k)) return cacheM.get(k);
+  const c = D.mat[m] || [200,200,200,1];
+  const op = tr ? Math.min(c[3], .22) : c[3];
+  const mt = new THREE.MeshLambertMaterial({
+    color:new THREE.Color(c[0]/255,c[1]/255,c[2]/255),
+    transparent: op<.999, opacity: op,
+    depthWrite: op>.9, side: op<.999 ? THREE.DoubleSide : THREE.FrontSide
+  });
+  cacheM.set(k,mt); return mt;
+}
+
+const malhas = [];
+const aux = new THREE.Object3D();
+baldes.forEach(b=>{
+  const im = new THREE.InstancedMesh(G[b.f], material(b.m,b.tr), b.it.length);
+  im.userData.ids = b.it.map(i=>i.idx);
+  b.it.forEach((it,j)=>{
+    aux.position.set(it.x,it.y,it.z);
+    aux.rotation.set(0,0,0);
+    if(ROT[b.f]) aux.rotation.copy(ROT[b.f]);
+    if(b.f===2)      aux.scale.set(Math.max(it.sx,it.sz), it.sy, Math.max(it.sx,it.sz));
+    else if(b.f===3) aux.scale.set(Math.max(it.sx,it.sy), it.sz, Math.max(it.sx,it.sy));
+    else if(b.f===4) aux.scale.set(Math.max(it.sy,it.sz), it.sx, Math.max(it.sy,it.sz));
+    else             aux.scale.set(it.sx,it.sy,it.sz);
+    aux.updateMatrix(); im.setMatrixAt(j, aux.matrix);
+  });
+  im.instanceMatrix.needsUpdate = true;
+  camadas[b.c].add(im); malhas.push(im);
+});
+const RAD = Math.PI/180;
+avulsos.forEach(a=>{
+  const r = a.sx/2, h = a.sy, ini = a.a0*RAD, len = a.a1*RAD;
+  const g = a.f===6 ? new THREE.CylinderGeometry(.001, r, h, 6, 1, false, ini, len)
+                    : new THREE.CylinderGeometry(r, r*.985, h, 6, 1, true, ini, len);
+  const me = new THREE.Mesh(g, material(a.m,0));
+  me.position.set(a.x, a.y + h/2, a.z);
+  me.userData.ids = [a.idx];
+  camadas[a.c].add(me); malhas.push(me);
+});
+
+/* ---------- camadas na interface ---------- */
+const LIGADAS = [1,1,0,1,1,1,1,1,0];
+const caixaCam = document.getElementById('camadas');
+D.cam.forEach((n,i)=>{
+  camadas[i].visible = !!LIGADAS[i];
+  const l = document.createElement('label');
+  l.innerHTML = '<input type="checkbox"'+(LIGADAS[i]?' checked':'')+'> <span></span>';
+  l.querySelector('span').textContent = n;
+  l.querySelector('input').addEventListener('change', e=>{ camadas[i].visible = e.target.checked; });
+  caixaCam.appendChild(l);
+});
+
+/* ---------- vistas ---------- */
+const V = [
+ {t:'Volume geral', h:'7,00 × 7,00 m, pé-direito de 6,50 m',
+  x:'A loja inteira: 49 m² no térreo e 14 m² de mezanino ao fundo, dentro da casca entregue pelo shopping.',
+  p:[9,8.4,-12], a:[0,1.7,0]},
+ {t:'Fachada lúdica', h:'Portal, vitrine e nicho',
+  x:'Testeira creme com confetes, portal de neon rosa de 3,00 m e as duas vitrines envidraçadas que emolduram a loja.',
+  p:[0,2.4,-11.5], a:[0,2.4,-3.3]},
+ {t:'Vitrine de sabores', h:'1,86 × 1,11 m, sobe 5,00 m',
+  x:'O volume alto junto ao balcão, com a cuba refrigerada dos dez sabores atrás do vidro de 8 mm.',
+  p:[-2.2,2.3,-8.2], a:[-2.5,2.2,-3.3]},
+ {t:'Balcão de gelateria', h:'1,72 × 4,00 m, nove cubas',
+  x:'Nove cubas de inox no passo de 0,255 m, back bar de laca menta e as prateleiras de frascos ao fundo.',
+  p:[1.5,1.9,1.4], a:[-3.0,1.1,0.4]},
+ {t:'Ilha de prova', h:'Ø 1,68 m sob guarda-sol de Ø 2,82 m',
+  x:'O centro da loja: mesa de prova em volta do pilar existente, oito banquetas de veludo e o guarda-sol de 16 gomos.',
+  p:[2.5,2.3,-2.5], a:[0,1.3,0]},
+ {t:'Nichos dos humores', h:'0,40 × 3,10 m, altura 2,40 m',
+  x:'A estante da parede direita, com os módulos iluminados um a um e os frascos no plano da parede.',
+  p:[-1.0,1.9,-2.8], a:[3.3,1.3,-0.6]},
+ {t:'Mezanino', h:'14 m², piso em +3,20 m',
+  x:'Estoque, apoio de equipe e as três janelas-bola de Ø 0,69 m que devolvem a vista para o salão.',
+  p:[2.1,1.6,-2.0], a:[1.4,3.75,1.5]}
+];
+const barraV = document.getElementById('vistas');
+V.forEach((v,i)=>{
+  const b = document.createElement('button');
+  b.type='button'; b.textContent = v.t;
+  b.addEventListener('click', ()=>{ irPara(i,true); });
+  barraV.appendChild(b);
+});
+const tag = document.getElementById('hud-tag'), tit = document.getElementById('hud-tit'), txt = document.getElementById('hud-txt');
+
+/* ---------- camera ---------- */
+let modo = 'orb';
+let orb = {r:17, th:-1.0, fi:1.02, cx:0, cy:1.5, cz:0};
+let alvoOrb = Object.assign({}, orb);
+let olho = {x:0, y:1.62, z:-3.0, rot:0, pit:0};
+let atual = -1;
+
+function deOrb(p,a){
+  const dx=p[0]-a[0], dy=p[1]-a[1], dz=p[2]-a[2];
+  const r = Math.hypot(dx,dy,dz);
+  return {r, th:Math.atan2(dz,dx), fi:Math.acos(Math.min(1,Math.max(-1,dy/r))), cx:a[0], cy:a[1], cz:a[2]};
+}
+function irPara(i, suave){
+  if(i===atual && suave) return;
+  atual = i;
+  const v = V[i];
+  tag.textContent = v.t; tit.textContent = v.h; txt.textContent = v.x;
+  [...barraV.children].forEach((b,j)=>b.classList.toggle('on', j===i));
+  const o = deOrb(v.p, v.a);
+  if(modo!=='orb'){ Object.assign(orb,o); aplica(); return; }
+  if(suave) alvoOrb = o; else { Object.assign(orb,o); alvoOrb = Object.assign({},o); aplica(); }
+}
+function aplica(){
+  if(modo==='orb'){
+    cam.position.set(orb.cx + orb.r*Math.sin(orb.fi)*Math.cos(orb.th),
+                     orb.cy + orb.r*Math.cos(orb.fi),
+                     orb.cz + orb.r*Math.sin(orb.fi)*Math.sin(orb.th));
+    cam.lookAt(orb.cx, orb.cy, orb.cz);
+  } else {
+    cam.position.set(olho.x, olho.y, olho.z);
+    cam.rotation.set(0,0,0);
+    cam.rotateY(olho.rot); cam.rotateX(olho.pit);
+  }
+}
+function medir(){
+  const w = LONA.clientWidth, h = LONA.clientHeight;
+  if(!w || !h) return;
+  rend.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix();
+}
+
+/* ---------- arrastar / zoom ---------- */
+let arrast=false, px=0, py=0;
+LONA.addEventListener('pointerdown', e=>{ arrast=true; px=e.clientX; py=e.clientY; LONA.setPointerCapture(e.pointerId); });
+LONA.addEventListener('pointerup', e=>{ arrast=false; });
+LONA.addEventListener('pointerleave', ()=>{ arrast=false; });
+LONA.addEventListener('pointermove', e=>{
+  if(!arrast) return;
+  const dx=(e.clientX-px)/180, dy=(e.clientY-py)/230; px=e.clientX; py=e.clientY;
+  if(modo==='orb'){
+    orb.th += dx; orb.fi = Math.min(1.52, Math.max(.18, orb.fi - dy));
+    alvoOrb = Object.assign({}, orb);
+  } else {
+    olho.rot -= dx; olho.pit = Math.min(.8, Math.max(-.8, olho.pit - dy));
+  }
+  aplica();
+});
+LONA.addEventListener('wheel', e=>{
+  if(modo!=='orb') return;
+  e.preventDefault();
+  orb.r = Math.min(45, Math.max(2.4, orb.r * (1 + Math.sign(e.deltaY)*.09)));
+  alvoOrb.r = orb.r; aplica();
+}, {passive:false});
+
+/* ---------- clique: identifica a peça ---------- */
+const rc = new THREE.Raycaster();
+const pt = new THREE.Vector2();
+const ficha = document.getElementById('peca');
+let baixou = 0;
+LONA.addEventListener('pointerdown', ()=>{ baixou = Date.now(); });
+LONA.addEventListener('click', e=>{
+  if(Date.now() - baixou > 320) return;
+  const r = LONA.getBoundingClientRect();
+  pt.x = ((e.clientX-r.left)/r.width)*2-1;
+  pt.y = -((e.clientY-r.top)/r.height)*2+1;
+  rc.setFromCamera(pt, cam);
+  const vis = malhas.filter(m=>m.parent.visible);
+  const hits = rc.intersectObjects(vis, false);
+  if(!hits.length){ ficha.hidden = true; return; }
+  const h = hits[0];
+  const id = h.object.userData.ids[h.instanceId !== undefined ? h.instanceId : 0];
+  const p = info[id];
+  if(!p){ ficha.hidden = true; return; }
+  const n = p.nome.replace(/_/g,' ').replace(/\s+/g,' ').trim();
+  const m = v => v.toFixed(2).replace('.',',');
+  ficha.innerHTML = '<b></b><span>'+m(p.d[0])+' × '+m(p.d[1])+' × '+m(p.d[2])+' m &middot; '+D.cam[p.c]+'</span>';
+  ficha.querySelector('b').textContent = n;
+  ficha.hidden = false;
+});
+
+/* ---------- modos ---------- */
+const bOrb = document.getElementById('m-orbita'), bAnd = document.getElementById('m-andar');
+const dpad = document.getElementById('dpad'), dica = document.getElementById('dica');
+function setModo(m){
+  modo = m;
+  bOrb.classList.toggle('on', m==='orb'); bAnd.classList.toggle('on', m==='and');
+  dpad.hidden = (m!=='and');
+  dica.textContent = m==='orb'
+    ? 'Arraste para girar · roda ou pinça para aproximar · toque numa peça para ver a medida'
+    : 'W A S D ou as setas para andar · arraste para olhar em volta';
+  if(m==='and'){ olho = {x:0, y:1.62, z:-2.9, rot:Math.PI, pit:0}; }
+  aplica();
+}
+bOrb.addEventListener('click',()=>setModo('orb'));
+bAnd.addEventListener('click',()=>setModo('and'));
+
+const tecla = {};
+addEventListener('keydown', e=>{ tecla[e.key.toLowerCase()] = true; });
+addEventListener('keyup', e=>{ tecla[e.key.toLowerCase()] = false; });
+[...dpad.querySelectorAll('button')].forEach(b=>{
+  const d = b.dataset.d;
+  const liga = ()=>{ tecla['_'+d] = true; }, desliga = ()=>{ tecla['_'+d] = false; };
+  b.addEventListener('pointerdown', liga); b.addEventListener('pointerup', desliga);
+  b.addEventListener('pointerleave', desliga); b.addEventListener('pointercancel', desliga);
+});
+const BLOQ = [
+  [-1.05,1.05,-1.05,1.05],      /* ilha de prova e mastro */
+  [-3.40,-1.62,-2.05,2.25],     /* balcao de gelateria */
+  [-3.42,-1.40,-3.60,-2.28],    /* vitrine de sabores */
+  [ 2.95, 3.40,-2.20, 1.20],    /* nichos dos humores */
+  [ 0.55, 3.40, 1.30, 3.50]     /* canto da selfie */
+];
+function anda(dt){
+  if(modo!=='and') return;
+  const vel = 2.3*dt, gir = 1.8*dt;
+  let f = 0;
+  if(tecla['w']||tecla['arrowup']||tecla['_f']) f += 1;
+  if(tecla['s']||tecla['arrowdown']||tecla['_b']) f -= 1;
+  const virou = tecla['a']||tecla['arrowleft']||tecla['_l']||tecla['d']||tecla['arrowright']||tecla['_r'];
+  if(tecla['a']||tecla['arrowleft']||tecla['_l']) olho.rot += gir;
+  if(tecla['d']||tecla['arrowright']||tecla['_r']) olho.rot -= gir;
+  if(f){
+    const nx = olho.x - Math.sin(olho.rot)*vel*f;
+    const nz = olho.z - Math.cos(olho.rot)*vel*f;
+    const ok = (x,z)=>{
+      if(x<-3.25||x>3.25||z<-3.25||z>1.30) return false;
+      for(const b of BLOQ) if(x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]) return false;
+      return true;
+    };
+    if(ok(nx, olho.z)) olho.x = nx;
+    if(ok(olho.x, nz)) olho.z = nz;
+    aplica();
+  } else if(virou) aplica();
+}
+
+/* ---------- percurso com a rolagem ---------- */
+const passos = [...document.querySelectorAll('.maq-passos .passo')];
+const voltar = document.getElementById('voltar-tour');
+let manual = false;
+function porRolagem(){
+  if(manual || modo!=='orb') return;
+  let melhor = -1, dist = 1e9;
+  const meio = innerHeight*0.5;
+  passos.forEach((p,i)=>{
+    const r = p.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height/2 - meio);
+    if(d < dist){ dist = d; melhor = i; }
+  });
+  if(melhor>=0 && melhor!==atual) irPara(melhor, true);
+}
+addEventListener('scroll', porRolagem, {passive:true});
+barraV.addEventListener('click', ()=>{ manual = true; voltar.hidden = false; });
+voltar.addEventListener('click', ()=>{ manual = false; voltar.hidden = true; porRolagem(); });
+
+/* ---------- laço ---------- */
+let t0 = performance.now();
+function laco(t){
+  requestAnimationFrame(laco);
+  const dt = Math.min(.05, (t-t0)/1000); t0 = t;
+  if(modo==='orb'){
+    const k = 1 - Math.pow(.0016, dt);
+    let mexeu = false;
+    ['r','th','fi','cx','cy','cz'].forEach(p=>{
+      const d = alvoOrb[p] - orb[p];
+      if(Math.abs(d) > 1e-4){ orb[p] += d*k; mexeu = true; }
+    });
+    if(mexeu) aplica();
+  }
+  anda(dt);
+  rend.render(cena, cam);
+}
+medir(); irPara(0,false); aplica();
+addEventListener('resize', medir);
+if(carregando) carregando.remove();
+requestAnimationFrame(laco);
+})();
+
+</script>
